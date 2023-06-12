@@ -1,10 +1,10 @@
-const GOOGLE_API_FOLDER_ID = '1bvMHpYgslLLTQ3yVnbKHZ41EElATc5a4'
 const { google } = require("googleapis")
 const fs = require("fs")
+const config = require("./config")
 
 const authenticateGoogle = () => {
     const auth = new google.auth.GoogleAuth({
-        keyFile: `./googlekey.json`,
+        keyFile: config.DRIVE_KEY_FILE,
         scopes: "https://www.googleapis.com/auth/drive",
     });
     return auth;
@@ -16,7 +16,7 @@ const uploadToGoogleDrive = async (file, auth) => {
     }
     const fileMetadata = {
         name: file.originalname,
-        parents: [GOOGLE_API_FOLDER_ID], 
+        parents: [config.DRIVE_UPLOAD_FOLDER_ID],
     };
 
     const media = {
