@@ -1,12 +1,13 @@
 const axios = require('axios');
 const { google } = require('googleapis');
+const config = require('./config');
 
 
 
 
 const authenticateGoogle = () => {
     const auth = new google.auth.GoogleAuth({
-        keyFile: `./googlekey1.json`,
+        keyFile: config.DATABASE_DRIVE_KEY_FILE,
         scopes: "https://www.googleapis.com/auth/drive",
     });
     return auth;
