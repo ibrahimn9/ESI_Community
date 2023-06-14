@@ -10,6 +10,12 @@ const DRIVE_KEY_FILE = process.env.DRIVE_KEY_FILE || "./googlekey.json";
 const DRIVE_UPLOAD_FOLDER_ID = process.env.DRIVE_UPLOAD_FOLDER_ID;
 // key of the account that owns the shared document database on Drive
 const DATABASE_DRIVE_KEY_FILE = process.env.DATABASE_DRIVE_KEY_FILE || DRIVE_KEY_FILE;
+// outgoing mail
+const SMTP_HOST = process.env.SMTP_HOST;
+const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
+const SMTP_USER = process.env.SMTP_USER;
+const SMTP_PASSWORD = process.env.SMTP_PASSWORD;
+const MAIL_FROM = process.env.MAIL_FROM || "ESI Community <no-reply@esi-community.local>";
 module.exports = {
   MONGODB_URI,
   USER_URI,
@@ -19,4 +25,9 @@ module.exports = {
   DRIVE_KEY_FILE,
   DRIVE_UPLOAD_FOLDER_ID,
   DATABASE_DRIVE_KEY_FILE,
+  SMTP_HOST,
+  SMTP_PORT,
+  SMTP_USER,
+  SMTP_PASSWORD,
+  MAIL_FROM,
 };

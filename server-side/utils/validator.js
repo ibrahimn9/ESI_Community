@@ -1,6 +1,7 @@
 const emailValidator = require("email-validator");
 const passwordValidator = require("password-validator");
 const nodemailer = require("nodemailer");
+const mailer = require("./mailer");
 
 
 const User = require("../models/user");
@@ -37,16 +38,7 @@ const verifyUsername = (username) => {
 const confirmCode = async (email) => {
   let confirmationCode = Math.floor(Math.random() * 900000) + 100000;
   const username = email.substring(email.indexOf(".") + 1, email.indexOf("@"));
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: "esicommunity23@gmail.com",
-      pass: "xcesyhotluaghkct",
-    },
-  });
-
-  const mailOption = {
-    from: "esicommunity23@gmail.com",
+  await mailer.sendMail({
     to: email,
     subject: "Email Confirmation for ESI Community",
     html: `<p>Dear ${username.toUpperCase()}</p>
@@ -56,14 +48,6 @@ const confirmCode = async (email) => {
            <p>If you did not sign up for ESI Community please disregard this email</p>
            <p>Thank you for choosing ESI Community!</p>
            <p>Best regards,</p>`,
-  };
-
-  transporter.sendMail(mailOption, (err, info) => {
-    if (err) {
-      console.log(err);
-    } else {
-      console.log("res" + info.response);
-    }
   });
   return confirmationCode;
 };
