@@ -53,32 +53,14 @@ const confirmCode = async (email) => {
 };
 
 const sendMessage = (message, emails) => {
-
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: "esicommunity23@gmail.com",
-      pass: "xcesyhotluaghkct",
-    },
-  });
-
-  emails.map(email => {
-    const mailOption = {
-      from: "esicommunity23@gmail.com",
+  emails.forEach((email) => {
+    mailer.sendMail({
       to: email,
       subject: message.subject,
       html: message.text,
-    };
-
-    transporter.sendMail(mailOption, (err, info) => {
-      if (err) {
-        console.log(err);
-      } else {
-        console.log("res" + info.response);
-      }
     });
-  })
-}
+  });
+};
 
 const forgetPassword = async (email) => {
   const transporter = nodemailer.createTransport({
