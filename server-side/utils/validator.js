@@ -1,6 +1,7 @@
 const emailValidator = require("email-validator");
 const passwordValidator = require("password-validator");
 const mailer = require("./mailer");
+const config = require("./config");
 
 
 const User = require("../models/user");
@@ -70,7 +71,7 @@ const forgetPassword = async (email) => {
               <h1> Reset password </h1>
               <p>A password change has been requested for your account. If this was you, please use the </br>
               link below to reset your password </p>
-              <a href="http://localhost:3000/forget_password/${token}">Reset Password</a>`,
+              <a href="${config.CLIENT_URL}/forget_password/${token}">Reset Password</a>`,
   });
   return token;
 };

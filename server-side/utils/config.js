@@ -10,6 +10,8 @@ const DRIVE_KEY_FILE = process.env.DRIVE_KEY_FILE || "./googlekey.json";
 const DRIVE_UPLOAD_FOLDER_ID = process.env.DRIVE_UPLOAD_FOLDER_ID;
 // key of the account that owns the shared document database on Drive
 const DATABASE_DRIVE_KEY_FILE = process.env.DATABASE_DRIVE_KEY_FILE || DRIVE_KEY_FILE;
+// address of the web app, used in links sent by e-mail
+const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
 // outgoing mail
 const SMTP_HOST = process.env.SMTP_HOST;
 const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
@@ -30,4 +32,5 @@ module.exports = {
   SMTP_USER,
   SMTP_PASSWORD,
   MAIL_FROM,
+  CLIENT_URL,
 };
