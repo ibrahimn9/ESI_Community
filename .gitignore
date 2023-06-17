@@ -1,0 +1,13 @@
+# dependencies
+node_modules/
+
+# environment files hold secrets
+.env
+.env.*
+!.env.example
+
+# logs and editors
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
