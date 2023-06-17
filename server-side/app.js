@@ -10,17 +10,10 @@ const morgan = require("morgan");
 
 
 
-morgan.token("post", (req, res) => {
-  if (req.method === "POST") return JSON.stringify(req.body);
-  else return "";
-});
-
-morgan.format(
-  "postFormat",
-  ":method :url :status :res[content-length] - :response-time ms | :post"
-);
-
-app.use(morgan("postFormat"));
+// request bodies are never logged: they carry passwords and tokens
+if (process.env.NODE_ENV !== "test") {
+  app.use(morgan("dev"));
+}
 
 
 const userRouter = require("./controllers/user");
