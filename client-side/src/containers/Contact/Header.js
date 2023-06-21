@@ -7,15 +7,17 @@ const Header = () => {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  const handleSubmit = async() => {
+  const handleSubmit = async () => {
     const emailText = {
       subject: `User send you a message`,
       text: `<p>this message was sended by <a>${email}</a></p>
              <p>${message}</p>
-      `
-    }
-    const  response  = await userServices.sendMessage(emailText, ['esicommunity23@gmail.com']);
-  }
+      `,
+    };
+    const response = await userServices.sendMessage(emailText, [
+      "esicommunity23@gmail.com",
+    ]);
+  };
 
   return (
     <Box
@@ -48,7 +50,10 @@ const Header = () => {
               onChange={(e) => setEmail(e.target.value)}
               value={email}
             />
-            <textarea placeholder="Enter your message" onChange={(e) => setMessage(e.target.value)} />
+            <textarea
+              placeholder="Enter your message"
+              onChange={(e) => setMessage(e.target.value)}
+            />
             <button className="login-btn btn" style={{ background: "#d12f58" }}>
               Send
             </button>

@@ -227,13 +227,13 @@ const Content = () => (
       <Box
         sx={{
           display: "flex",
-          flexDirection: {xs: 'column', md: 'row'},
-          justifyContent: {xs: 'center', md: 'space-between'},
+          flexDirection: { xs: "column", md: "row" },
+          justifyContent: { xs: "center", md: "space-between" },
           alignItems: "center",
           mt: 26,
         }}
       >
-        <img src={images.final} className='content-img' />
+        <img src={images.final} className="content-img" />
         <Box
           sx={{
             flexBasis: { xs: "90%", md: "50%" },

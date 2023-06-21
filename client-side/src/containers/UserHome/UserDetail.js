@@ -10,8 +10,10 @@ const UserDetail = ({ user, rank }) => {
   const { e, c } = rankEnum(rank);
   const navigate = useNavigate();
   const loggedUser = JSON.parse(window.localStorage.getItem("loggedUser"));
-  const border = loggedUser.id === user.id ? '3px solid #3c87f0bf' : '2px solid #E8E8EA'
-  const boxShadow = loggedUser.id === user.id ? '0 0 10px rgba(0, 0, 0, 0.3)' : ''
+  const border =
+    loggedUser.id === user.id ? "3px solid #3c87f0bf" : "2px solid #E8E8EA";
+  const boxShadow =
+    loggedUser.id === user.id ? "0 0 10px rgba(0, 0, 0, 0.3)" : "";
 
   const handleProfileClick = () => {
     navigate(`/user_profile/${user.id}`);

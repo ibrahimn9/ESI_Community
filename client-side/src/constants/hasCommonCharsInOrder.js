@@ -22,11 +22,11 @@ export const hasCommonCharsInOrder = (str1, str2) => {
   return false;
 };
 
-export const strArrayHasCommonCharsInOrder = (str1, arr) =>  {
-    for (let i = 0; i < arr.length; i++) {
-      if (hasCommonCharsInOrder(str1, arr[i])) {
-        return true;
-      }
+export const strArrayHasCommonCharsInOrder = (str1, arr) => {
+  for (let i = 0; i < arr.length; i++) {
+    if (hasCommonCharsInOrder(str1, arr[i])) {
+      return true;
     }
-    return false;
   }
+  return false;
+};

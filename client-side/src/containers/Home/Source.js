@@ -5,7 +5,7 @@ import { images } from "../../constants";
 
 const Source = () => (
   <Box>
-    <Box sx={{ mx: { xs: 4, lg: 15 }}}>
+    <Box sx={{ mx: { xs: 4, lg: 15 } }}>
       <Stack
         direction={{ xs: "column", md: "row" }}
         sx={{
@@ -45,13 +45,15 @@ const Source = () => (
             fontWeight: "700",
             color: "#3C87F0",
             mt: { xs: 5, md: 22 },
-            display: 'flex',
-            alignItems: 'center'
+            display: "flex",
+            alignItems: "center",
           }}
           className="github-link"
         >
           Visit source code{" "}
-          <BsArrowRight style={{ color: "#3C87F0", fontSize: "28px", marginLeft: '10px' }} />
+          <BsArrowRight
+            style={{ color: "#3C87F0", fontSize: "28px", marginLeft: "10px" }}
+          />
         </Typography>
       </Stack>
     </Box>

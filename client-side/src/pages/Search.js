@@ -18,8 +18,6 @@ const Search = () => {
   const [users, setUsers] = useState([]);
   const [filteredPosts, setFiltredPosts] = useState([]);
 
-
-
   const getPosts = async () => {
     const posts = await postService.getAll();
     const filteredPosts = posts.filter((p) =>
@@ -45,7 +43,9 @@ const Search = () => {
         <Stack direction="row" sx={{ background: "#EDF1F2" }}>
           <Menu />
           <Box sx={{ flexGrow: 1, px: { xs: 4, md: 8 } }}>
-            <h2 style={{ color: '#04396A'}}>No results found for your search term.</h2>
+            <h2 style={{ color: "#04396A" }}>
+              No results found for your search term.
+            </h2>
           </Box>
         </Stack>
       </Box>
@@ -53,15 +53,19 @@ const Search = () => {
   }
 
   return (
-    <Box sx={{ background: "#EDF1F2", height: 'auto' }}>
+    <Box sx={{ background: "#EDF1F2", height: "auto" }}>
       <NavBar />
       <Stack direction="row" sx={{ background: "#EDF1F2", mb: 2 }}>
         <Menu />
         <Box sx={{ flexGrow: 1, px: { xs: 4, md: 8 } }}>
-          <h2 style={{ color: '#04396A'}}>
+          <h2 style={{ color: "#04396A" }}>
             {`Found ${filteredPosts.length} ${
               filteredPosts.length === 1 ? "post" : "posts"
-            } that match:`}&nbsp;<span style={{ color: '#3C87F0BF', marginRight: '15px'}}>{searchTerm}</span>
+            } that match:`}
+            &nbsp;
+            <span style={{ color: "#3C87F0BF", marginRight: "15px" }}>
+              {searchTerm}
+            </span>
           </h2>
 
           {filteredPosts?.map((fp) => {

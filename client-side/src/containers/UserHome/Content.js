@@ -68,24 +68,22 @@ const Content = () => {
     navigate("/user_home/create_post");
   };
 
-  if(!posts) return <h1>Loading ...</h1>
+  if (!posts) return <h1>Loading ...</h1>;
 
   return (
-    <Box
-      className='content'
-    >
-      <Box sx={{ width: '80%', display: {md : 'none'}}}>
+    <Box className="content">
+      <Box sx={{ width: "80%", display: { md: "none" } }}>
         <button
           className="navtxt-btn ds nav-btn btn"
           onClick={handleCreatePostClick}
-          style={{ width: '100%'}}
+          style={{ width: "100%" }}
         >
           Create Post
         </button>
       </Box>
       <Stack direction="row">
         <Menu />
-        <Box sx={{ flexGrow: 1, px: { xs: 4, md: 0 }, position: 'sticky' }}>
+        <Box sx={{ flexGrow: 1, px: { xs: 4, md: 0 }, position: "sticky" }}>
           {filtredPosts?.map((post) => {
             const author = state.users.find((u) => post.user === u.id);
             return (

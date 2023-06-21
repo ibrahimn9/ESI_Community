@@ -19,7 +19,7 @@ import Footer from "../containers/Home/Footer";
 import { Comment } from "../components";
 import { userBadge } from "../constants/userBadge";
 import ReportedPost from "./ReportedPost";
-import { MdOutlineReportProblem } from 'react-icons/md'
+import { MdOutlineReportProblem } from "react-icons/md";
 
 const PostDetail = () => {
   const { id } = useParams();
@@ -206,8 +206,11 @@ const PostDetail = () => {
   };
 
   const handleReport = async () => {
-    const { data } = await adminServices.sendReported({ post }, loggedUser.token);
-  }
+    const { data } = await adminServices.sendReported(
+      { post },
+      loggedUser.token
+    );
+  };
 
   return (
     <Box sx={{ background: "#EDF1F2", height: "auto" }}>
@@ -277,25 +280,27 @@ const PostDetail = () => {
               onClick={() => setReportToggle(!reportToggle)}
             >
               <FiMoreHorizontal />
-              {reportToggle && <Box
-                sx={{
-                  top: '100%',
-                  width: "200px",
-                  height: "50px",
-                  background: "white",
-                  boxShadow: "0 0 10px rgba(0, 0, 0, 0.3)",
-                  borderRadius: '5px',
-                  position: "absolute",
-                  display: 'flex',
-                  alignItems: 'center',
-                  px: 4,
-                  zIndex: '1000',
-                }}
-                onClick={handleReport}
+              {reportToggle && (
+                <Box
+                  sx={{
+                    top: "100%",
+                    width: "200px",
+                    height: "50px",
+                    background: "white",
+                    boxShadow: "0 0 10px rgba(0, 0, 0, 0.3)",
+                    borderRadius: "5px",
+                    position: "absolute",
+                    display: "flex",
+                    alignItems: "center",
+                    px: 4,
+                    zIndex: "1000",
+                  }}
+                  onClick={handleReport}
                 >
                   <MdOutlineReportProblem />
                   <h3 className="tags">Report</h3>
-                </Box>}
+                </Box>
+              )}
             </button>
           </Stack>
         </Box>
@@ -525,9 +530,7 @@ const PostDetail = () => {
               Following
             </button>
           )}
-          <p style={{ textAlign: "center" }}>
-            {user?.bio}
-          </p>
+          <p style={{ textAlign: "center" }}>{user?.bio}</p>
           <Stack
             direction="row"
             sx={{

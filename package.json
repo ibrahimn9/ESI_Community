@@ -7,8 +7,8 @@
     "install:all": "npm ci && npm ci --prefix server-side && npm ci --prefix client-side",
     "dev": "concurrently -n api,web -c blue,magenta \"npm run dev --prefix server-side\" \"npm start --prefix client-side\"",
     "build": "npm run build --prefix client-side",
-    "format": "prettier --write server-side",
-    "format:check": "prettier --check server-side"
+    "format": "prettier --write server-side client-side",
+    "format:check": "prettier --check server-side client-side"
   },
   "engines": {
     "node": ">=18"

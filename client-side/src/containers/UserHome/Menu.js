@@ -13,29 +13,30 @@ import { useNavigate, Link } from "react-router-dom";
 
 const Menu = () => {
   const [selectedCategory, setSelectedCategory] = useState("Latest");
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const loggedUser = JSON.parse(window.localStorage.getItem("loggedUser"));
 
   const handleProfileClick = (name) => {
     let link;
-    if(name === 'Profile') {
+    if (name === "Profile") {
       link = `/user_profile/${loggedUser.id}`;
+    } else {
+      link = "/settings";
     }
-    else {
-      link = '/settings';
-    }
-    navigate(link)
-    setSelectedCategory(name)
+    navigate(link);
+    setSelectedCategory(name);
   };
 
   const handleHomeClick = (name) => {
-    if(name === 'Database') {
-      window.open('https://drive.google.com/drive/folders/181SZoGqQjao9ItNZhtzqtewMtkqRJnl9?usp=share_link', '_blank');
+    if (name === "Database") {
+      window.open(
+        "https://drive.google.com/drive/folders/181SZoGqQjao9ItNZhtzqtewMtkqRJnl9?usp=share_link",
+        "_blank"
+      );
+    } else {
+      setSelectedCategory(name);
     }
-    else {
-      setSelectedCategory(name)
-    }
-  }
+  };
 
   return (
     <Box

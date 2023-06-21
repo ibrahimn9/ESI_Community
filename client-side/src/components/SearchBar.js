@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Paper } from "@mui/material";
-import { FiSearch } from 'react-icons/fi'
+import { FiSearch } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 
 const SearchBar = () => {
@@ -8,7 +8,6 @@ const SearchBar = () => {
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
-
     if (searchTerm) {
       navigate(`/search/${searchTerm}`);
       setSearchTerm("");
@@ -18,15 +17,15 @@ const SearchBar = () => {
   return (
     <Paper
       component="form"
-      className='search-form'
+      className="search-form"
       onSubmit={handleSubmit}
       sx={{
         borderRadius: 6,
         pl: 2,
-        display: {xs: 'none', sm: 'flex'},
-        alignItems: 'center',
+        display: { xs: "none", sm: "flex" },
+        alignItems: "center",
         boxShadow: "none",
-        fontFamily: 'Urbanist',
+        fontFamily: "Urbanist",
         mr: { sm: 5 },
       }}
     >

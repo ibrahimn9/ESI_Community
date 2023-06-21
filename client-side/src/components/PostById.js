@@ -16,7 +16,7 @@ const Post = ({ postId }) => {
   const [votedUp, setVotedUp] = useState(false);
   const [votedDown, setVotedDown] = useState(false);
   const [updatedUser, setUpdatedUser] = useState();
-  const [mark, setMark] = useState(false)
+  const [mark, setMark] = useState(false);
   const loggedUser = JSON.parse(window.localStorage.getItem("loggedUser"));
   const navigate = useNavigate();
 
@@ -25,26 +25,25 @@ const Post = ({ postId }) => {
     const { user } = data;
     const res = await userServices.getOne(user);
     const response = await userServices.getOne(loggedUser.id);
-    if(post.up.includes(response?.data.id)) {
+    if (post.up.includes(response?.data.id)) {
       setVotedUp(true);
       setVotedDown(false);
     }
-    if(post.down.includes(response?.data.id)) {
+    if (post.down.includes(response?.data.id)) {
       setVotedDown(true);
       setVotedUp(false);
-    }   
+    }
     setPost(data);
     setUserObj(res.data);
     setLikes(data.likes);
-    if(response.data?.bookmarks.includes(postId)){
-        setMark(true)
+    if (response.data?.bookmarks.includes(postId)) {
+      setMark(true);
     }
-  }
+  };
 
   useEffect(() => {
     getPostAndUser();
-    }, [])    
-
+  }, []);
 
   const handleUpClick = async () => {
     setVotedUp(true);
@@ -68,25 +67,23 @@ const Post = ({ postId }) => {
     const { reponse } = await postService.addDown(post.id, loggedUser.token);
   };
 
-  const handleMarkClick = async() => {
-    if(!mark){
-    const { data } = await userServices.sendMark(post.id, loggedUser.token);
-    setMark(true);
-    }
-    else {
+  const handleMarkClick = async () => {
+    if (!mark) {
+      const { data } = await userServices.sendMark(post.id, loggedUser.token);
+      setMark(true);
+    } else {
       const { data } = await userServices.sendUnmark(post.id, loggedUser.token);
       setMark(false);
-    }    
-  }
-
+    }
+  };
 
   const handleProfileClick = () => {
-    navigate(`/user_profile/${userObj.id}`)
+    navigate(`/user_profile/${userObj.id}`);
   };
 
   const handlePostClick = () => {
-    navigate(`/post_detail/${post.id}`)
-  }
+    navigate(`/post_detail/${post.id}`);
+  };
 
   return (
     <Box
@@ -112,13 +109,16 @@ const Post = ({ postId }) => {
             width: "50px",
             borderRadius: "50%",
             display: "inline",
-            marginRight: '5px',
+            marginRight: "5px",
             border: "2px solid rgba(153, 169, 183, 0.7)",
-            objectFit: 'cover',
+            objectFit: "cover",
           }}
         />
         <Stack direction="column" sx={{ justifyContent: "center" }}>
-          <button className="profile-link post-link btn" onClick={handleProfileClick}>
+          <button
+            className="profile-link post-link btn"
+            onClick={handleProfileClick}
+          >
             {userObj?.name}
           </button>
           <label className="post-link post-label">Mars 10 2 days ago</label>
@@ -134,7 +134,9 @@ const Post = ({ postId }) => {
         <span className="tags post-tags">#serie_numerique</span>
       </Stack>
       <Box sx={{ ml: 7 }}>
-        <h3 className="post-title" onClick={handlePostClick}>{post?.title}</h3>
+        <h3 className="post-title" onClick={handlePostClick}>
+          {post?.title}
+        </h3>
       </Box>
       <Stack direction="row" sx={{ justifyContent: "space-between" }}>
         <Box>
@@ -142,11 +144,19 @@ const Post = ({ postId }) => {
             direction="column"
             sx={{ alignItems: "center", justifyContent: "center" }}
           >
-            <button className="inter-btn" onClick={handleUpClick} disabled={votedUp}>
+            <button
+              className="inter-btn"
+              onClick={handleUpClick}
+              disabled={votedUp}
+            >
               <BsCaretUp style={{ marginBottom: "-10px" }} />
             </button>
             <span className="post-static">{likes}</span>
-            <button className="inter-btn" onClick={handleDownClick} disabled={votedDown}>
+            <button
+              className="inter-btn"
+              onClick={handleDownClick}
+              disabled={votedDown}
+            >
               <BsCaretDown style={{ marginTop: "-15px" }} />
             </button>
           </Stack>
@@ -163,7 +173,10 @@ const Post = ({ postId }) => {
           </button>
           <span className="tags">add comment</span>
         </Stack>
-        <button className={mark ? 'inter-btn marked': 'inter-btn'} onClick={handleMarkClick}>
+        <button
+          className={mark ? "inter-btn marked" : "inter-btn"}
+          onClick={handleMarkClick}
+        >
           <BsBookmark style={{ fontSize: "24px" }} />
         </button>
       </Stack>

@@ -18,7 +18,7 @@ import {
   AdminNotification,
   PostsList,
   UsersList,
-  Dashboard
+  Dashboard,
 } from "./pages";
 import {
   Login,
@@ -46,13 +46,13 @@ const App = () => (
       <Route path="/search/:searchTerm" element={<Search />} />
       <Route path="/settings" element={<Settings />} />
       <Route path="/send_email" element={<EmailForPassword />} />
-      <Route path="/forget_password/:token" element={<ForgetPasword />}  />
-      <Route path="/admin/:id" element={<Admin />}  />
-      <Route path="/admin/reported_posts" element={<ReportedPost />}  />
-      <Route path="/admin/notification" element={<AdminNotification />}  />
-      <Route path="/admin/posts" element={<PostsList />}  />
-      <Route path="/admin/users" element={<UsersList />}  />
-      <Route path="/admin/dashboard" element={<Dashboard />}  /> 
+      <Route path="/forget_password/:token" element={<ForgetPasword />} />
+      <Route path="/admin/:id" element={<Admin />} />
+      <Route path="/admin/reported_posts" element={<ReportedPost />} />
+      <Route path="/admin/notification" element={<AdminNotification />} />
+      <Route path="/admin/posts" element={<PostsList />} />
+      <Route path="/admin/users" element={<UsersList />} />
+      <Route path="/admin/dashboard" element={<Dashboard />} />
     </Routes>
   </BrowserRouter>
 );

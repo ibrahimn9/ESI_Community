@@ -15,8 +15,7 @@ const EmailForPassword = () => {
   const navigate = useNavigate();
   const [toggle, setToggle] = useState(false);
 
-  const state = useSelector( state => state)
-
+  const state = useSelector((state) => state);
 
   const handleEmailChange = async (event) => {
     const email = event.target.value;
@@ -36,9 +35,9 @@ const EmailForPassword = () => {
     setToggle(true);
   };
 
-  const handleResendEmail = async() => {
+  const handleResendEmail = async () => {
     const res = await userServices.sendEmailForPassword(email);
-  }
+  };
 
   if (toggle)
     return (
@@ -71,7 +70,11 @@ const EmailForPassword = () => {
           <h3 style={{ color: "#97a6b4" }}>
             Please check your email for instructions to reset your password.
           </h3>
-          <button className="btn post-btn" style={{ margin: 0 }} onClick={handleResendEmail} >
+          <button
+            className="btn post-btn"
+            style={{ margin: 0 }}
+            onClick={handleResendEmail}
+          >
             Resend email
           </button>
         </Box>

@@ -263,22 +263,20 @@ const CreatePost = () => {
                       ))}
                     </select>
                   )}
-                  {speciality &&
-                    semester &&
-                    module && (
-                      <select
-                        value={folder}
-                        onChange={(e) => setFolder(e.target.value)}
-                        className="select-input"
-                      >
-                        <option value="">Select Folder</option>
-                        {folders.map((f) => (
-                          <option value={f} key={f}>
-                            {f}
-                          </option>
-                        ))}
-                      </select>
-                    )}
+                  {speciality && semester && module && (
+                    <select
+                      value={folder}
+                      onChange={(e) => setFolder(e.target.value)}
+                      className="select-input"
+                    >
+                      <option value="">Select Folder</option>
+                      {folders.map((f) => (
+                        <option value={f} key={f}>
+                          {f}
+                        </option>
+                      ))}
+                    </select>
+                  )}
                 </Box>
               )
             )}

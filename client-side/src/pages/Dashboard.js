@@ -18,8 +18,6 @@ const Dashboard = () => {
   const [drive1Storage, setDrive1Storage] = useState(0);
   const [drive2Storage, setDrive2Storage] = useState(0);
 
-  
-
   const fetchData = async () => {
     const posts = await postService.getAll();
     setPostsNum(posts?.length);
@@ -67,7 +65,6 @@ const Dashboard = () => {
     let storage1 = posts
       .map((p) => p.fileSize)
       .reduce((sum, fileSize) => sum + fileSize, 0);
-
 
     let storage2 = posts
       .filter((p) => p.inserted)
@@ -292,7 +289,7 @@ const Dashboard = () => {
                   borderRadius: 4,
                   ml: 2,
                   mr: 4,
-                  overflow: 'hidden',
+                  overflow: "hidden",
                 }}
               >
                 <Box
@@ -325,7 +322,7 @@ const Dashboard = () => {
                   borderRadius: 4,
                   ml: 2,
                   mr: 4,
-                  overflow: 'hidden',
+                  overflow: "hidden",
                 }}
               >
                 <Box
@@ -442,7 +439,7 @@ const Dashboard = () => {
           >
             Storage
           </h2>
-          <Box sx={{ width: '80%', margin: 'auto', mt: 4, }}>
+          <Box sx={{ width: "80%", margin: "auto", mt: 4 }}>
             <Stack direction="row" sx={{ alignItems: "center" }}>
               <span
                 style={{
@@ -459,7 +456,7 @@ const Dashboard = () => {
                   height: "35px",
                   background: "#EBE7E7",
                   borderRadius: 4,
-                  overflow: 'hidden',
+                  overflow: "hidden",
                   ml: 2,
                   mr: 4,
                 }}
@@ -500,7 +497,7 @@ const Dashboard = () => {
                   height: "35px",
                   background: "#EBE7E7",
                   borderRadius: 4,
-                  overflow: 'hidden',
+                  overflow: "hidden",
                   ml: 2,
                   mr: 4,
                 }}

@@ -106,13 +106,15 @@ const Settings = () => {
     );
     if (result) {
       setIsLoadingC(true);
-      const { data } = await userServices.deleteUser(loggedUser.token, loggedUser.id);
+      const { data } = await userServices.deleteUser(
+        loggedUser.token,
+        loggedUser.id
+      );
       if (data) setIsLoadingC(false);
       window.localStorage.clear();
       navigate("/auth/login");
     }
   };
-  
 
   const handleFileInputChange = (e) => {
     const file = e.target.files[0];

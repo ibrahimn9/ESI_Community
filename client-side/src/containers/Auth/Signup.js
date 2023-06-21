@@ -12,7 +12,6 @@ const Signup = () => {
   const dispatch = useDispatch();
   const newUser = useSelector((state) => state.user);
 
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
@@ -104,7 +103,7 @@ const Signup = () => {
         }}
       >
         <div>
-          <img src={images.logo} height={55}/>
+          <img src={images.logo} height={55} />
         </div>
         <div className="auth-msg" style={{ fontSize: "18px" }}>
           Already have an account?{" "}
@@ -155,10 +154,7 @@ const Signup = () => {
                   direction={{ xs: "column", md: "row" }}
                   sx={{ alignItems: { md: "center" } }}
                 >
-                  <input
-                    type="password"
-                    onChange={handlePasswordChange}
-                  />
+                  <input type="password" onChange={handlePasswordChange} />
                   <button
                     disabled={!isPasswordValid}
                     onClick={() => setDisplayUsername(true)}
@@ -177,10 +173,7 @@ const Signup = () => {
                   direction={{ xs: "column", md: "row" }}
                   sx={{ alignItems: { md: "center" } }}
                 >
-                  <input
-                    type="text"
-                    onChange={handleUsernameChange}
-                  />
+                  <input type="text" onChange={handleUsernameChange} />
                   <Link to="/auth/email_confirmation" style={{ flexGrow: "1" }}>
                     <button
                       disabled={

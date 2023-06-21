@@ -92,8 +92,8 @@ export const modules = {
         "Intergiciels et services",
         "Administration des Bases de Données",
         "Analyse de données",
-        "Ingénierie et management de la Sécurité des systèmes d'information" 
-      ]
+        "Ingénierie et management de la Sécurité des systèmes d'information",
+      ],
     },
     ISI: {
       S1: [
@@ -105,40 +105,40 @@ export const modules = {
         "Ingénierie de Connaissances",
         "Stage Pratique en Entreprise",
       ],
-      S2 : [
+      S2: [
         "Systèmes répartis",
         "Sécurité des systèmes et des Réseaux",
         "Systèmes embarqués 2",
         "Technologie et développement mobile",
         "Modélisation et simulation",
         "Analyse de données",
-      ]
-    }
+      ],
+    },
   },
   "3CS": {
     SIW: {
-        S1: [
-            "Bases de données Avancées 2",
-            "Apprentissage Automatique et Fouille de données",
-            "Internet des Objets",
-            "Web sémantique et web de données",
-            "Cloud Computing",
-            "Entreprenariat et éthique professionnelle",
-            "Système d'information Géographique",
-        ],
-        S2: []
+      S1: [
+        "Bases de données Avancées 2",
+        "Apprentissage Automatique et Fouille de données",
+        "Internet des Objets",
+        "Web sémantique et web de données",
+        "Cloud Computing",
+        "Entreprenariat et éthique professionnelle",
+        "Système d'information Géographique",
+      ],
+      S2: [],
     },
     ISI: {
-        S1: [
-            "Internet des objets",
-            "Cloud Computing",
-            "IA Avancée",
-            "Apprentissage Automatique et Fouille de données",
-            "Robotique",
-            "Système d'information Géographique",
-            "Entreprenariat et éthique professionnelle"
-        ],
-        S2: []
-    }
-  }
+      S1: [
+        "Internet des objets",
+        "Cloud Computing",
+        "IA Avancée",
+        "Apprentissage Automatique et Fouille de données",
+        "Robotique",
+        "Système d'information Géographique",
+        "Entreprenariat et éthique professionnelle",
+      ],
+      S2: [],
+    },
+  },
 };

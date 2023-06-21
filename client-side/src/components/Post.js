@@ -28,7 +28,6 @@ const Post = ({ post, author }) => {
 
   const loggedUser = JSON.parse(window.localStorage.getItem("loggedUser"));
 
-
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -79,8 +78,6 @@ const Post = ({ post, author }) => {
       loggedUser.token,
       author.id
     );
-     
-
 
     if (post.likes + 1 === 30 && !post.inserted) {
       const path = {
@@ -131,7 +128,7 @@ const Post = ({ post, author }) => {
       setCurrUser(updatedUser);
       const response = await userServices.updateUser(updatedUser);
       if (author.id !== currUser.id) {
-        const  res  = await userServices.updateUser({
+        const res = await userServices.updateUser({
           ...author,
           points: author.points + 10,
         });

@@ -122,40 +122,40 @@ const XsMenu = ({ moveX, setMoveX }) => {
             href="https://drive.google.com/drive/u/2/folders/1AwpbDyoHdmSLYjaUfIqVh3FSH_tQ1yvi"
             target="_blank"
           >
-          <Box className="sch-box">
-            <h3>2CP</h3>
-            <FaChevronRight />
-          </Box>
+            <Box className="sch-box">
+              <h3>2CP</h3>
+              <FaChevronRight />
+            </Box>
           </a>
 
           <a
             href="https://drive.google.com/drive/u/2/folders/1bQ2wua8EWD2yTjFvh8gNhwZ78Bf9Qq_h"
             target="_blank"
           >
-          <Box className="sch-box">
-            <h3>1CS</h3>
-            <FaChevronRight />
-          </Box>
+            <Box className="sch-box">
+              <h3>1CS</h3>
+              <FaChevronRight />
+            </Box>
           </a>
 
           <a
             href="https://drive.google.com/drive/u/2/folders/1uKYdGDqzpDaDRYDX13_CO5eKVCITSFRr"
             target="_blank"
           >
-          <Box className="sch-box">
-            <h3>2CS</h3>
-            <FaChevronRight />
-          </Box>
+            <Box className="sch-box">
+              <h3>2CS</h3>
+              <FaChevronRight />
+            </Box>
           </a>
 
           <a
             href="https://drive.google.com/drive/u/2/folders/1oleGZ6tHG51P-YbUGgL6Mqfu9JghaHCT"
             target="_blank"
           >
-          <Box className="sch-box">
-            <h3>3CS</h3>
-            <FaChevronRight />
-          </Box>
+            <Box className="sch-box">
+              <h3>3CS</h3>
+              <FaChevronRight />
+            </Box>
           </a>
         </Box>
       </Box>

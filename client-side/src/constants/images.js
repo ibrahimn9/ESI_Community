@@ -12,18 +12,18 @@ import splashfooter from "../assets/splash3.png";
 import telescope from "../assets/bg1.svg";
 import twitter from "../assets/twitterbrand.png";
 import upgrade from "../assets/bg3.svg";
-import logo from "../assets/logo.svg"
-import ellipse from "../assets/ellipse.svg"
-import defaultUserPic from "../assets/defaultuserpic.jpg"
-import highBadge from "../assets/highBadge.svg"
-import medBadge from "../assets/medBadge.svg"
-import lowBadge from "../assets/lowBadge.svg"
-import final from "../assets/bg5.svg"
-import star from "../assets/star.svg"
-import dash from "../assets/dash.svg"
-import postlist from "../assets/bg12.svg"
-import userlist from "../assets/bg13.svg"
-import gennotification from "../assets/bg15.svg"
+import logo from "../assets/logo.svg";
+import ellipse from "../assets/ellipse.svg";
+import defaultUserPic from "../assets/defaultuserpic.jpg";
+import highBadge from "../assets/highBadge.svg";
+import medBadge from "../assets/medBadge.svg";
+import lowBadge from "../assets/lowBadge.svg";
+import final from "../assets/bg5.svg";
+import star from "../assets/star.svg";
+import dash from "../assets/dash.svg";
+import postlist from "../assets/bg12.svg";
+import userlist from "../assets/bg13.svg";
+import gennotification from "../assets/bg15.svg";
 
 export default {
   facebook,

@@ -10,32 +10,29 @@ import { useSelector, useDispatch } from "react-redux";
 
 const ForgetPasword = () => {
   const [password, setPassword] = useState("");
-  const { token } = useParams()
+  const { token } = useParams();
   const [errors, setErrors] = useState([]);
   const [error, setError] = useState();
-  const [toggle, setToggle] = useState(false)
+  const [toggle, setToggle] = useState(false);
   const navigate = useNavigate();
   const [isPasswordValid, setIsPasswordValid] = useState(false);
-  const { email } = useSelector((state) => state.user)
+  const { email } = useSelector((state) => state.user);
 
-  const state = useSelector( state => state)
+  const state = useSelector((state) => state);
 
   const handleSubmit = (e) => {
     e.preventDefault();
   };
 
-  
-
   const handlePasswordUpdate = async () => {
     setError("");
-    const bodyReq = { 
-        email,
-        password,
-    }
+    const bodyReq = {
+      email,
+      password,
+    };
     const res = await userServices.changePassword(bodyReq);
-    navigate('/auth/login')
+    navigate("/auth/login");
   };
-
 
   const handlePasswordChange = async (event) => {
     const password = event.target.value;
@@ -51,28 +48,17 @@ const ForgetPasword = () => {
       console.log(error);
     }
   };
-  
-  const verifyAccess = async() => {
-    const { data } = await userServices.verifyAccess({ token })
-    setToggle(data.refused)
-  }
 
-
-
-
-  
+  const verifyAccess = async () => {
+    const { data } = await userServices.verifyAccess({ token });
+    setToggle(data.refused);
+  };
 
   useEffect(() => {
     verifyAccess();
-  }, [])
+  }, []);
 
-  if(toggle) return (<div>Access denided</div>)
-
-
-
-
- 
-
+  if (toggle) return <div>Access denided</div>;
 
   return (
     <Box

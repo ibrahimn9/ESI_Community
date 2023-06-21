@@ -11,7 +11,10 @@ const AdminNotification = () => {
 
   const confirmClick = async () => {
     setIsLoading(true);
-    const { data } = await adminServices.sendNotification({ message: noti}, loggedUser.token)
+    const { data } = await adminServices.sendNotification(
+      { message: noti },
+      loggedUser.token
+    );
     if (data) setIsLoading(false);
   };
 
@@ -56,12 +59,16 @@ const AdminNotification = () => {
             className="btn post-btn"
             disabled={!noti || isLoading}
             onClick={confirmClick}
-            style={{ display: "flex", alignItems: "center", justifyContent: 'center', margin: 0 }}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: 0,
+            }}
           >
             Send
             {isLoading && <BiLoaderAlt className="loading" />}
           </button>
-          
         </Box>
       </Box>
     </Box>

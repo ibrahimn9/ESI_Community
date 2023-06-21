@@ -25,9 +25,13 @@ const Comment = ({ user, text }) => {
   return (
     <Stack
       direction="row"
-      sx={{ width: "100%", justifyContent: { xs: 'space-between', md: 'space-around'}, mt: 4 }}
+      sx={{
+        width: "100%",
+        justifyContent: { xs: "space-between", md: "space-around" },
+        mt: 4,
+      }}
     >
-      <Box sx={{ position: 'relative', left: '0' }}>
+      <Box sx={{ position: "relative", left: "0" }}>
         <Box sx={{ position: "absolute" }}>
           <img
             src={

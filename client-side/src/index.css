@@ -18,7 +18,7 @@ body {
   margin: 0;
   outline: none;
   text-decoration: none;
-  background: #F5F5F5;
+  background: #f5f5f5;
   list-style: none;
 }
 
@@ -103,7 +103,6 @@ a {
   margin-bottom: 15px;
 }
 
-
 /*Header Style*/
 
 .email-bar-input {
@@ -171,15 +170,14 @@ a {
   box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
 }
 
-
 .auth-form span {
-  color: #F2AB44;
+  color: #f2ab44;
   font-size: 16px;
   font-weight: 500;
 }
 
 .auth-form label {
-  color: #04396A;
+  color: #04396a;
   display: block;
   margin-top: 32px;
   margin-bottom: 8px;
@@ -189,11 +187,11 @@ a {
 .auth-form input {
   outline: none;
   background: none !important;
-  border: 2px solid #AFB1B3;
+  border: 2px solid #afb1b3;
   border-radius: 2px;
   line-height: 30px;
   font-weight: 200;
-  color: #04396A;
+  color: #04396a;
   caret-color: black;
   font-weight: 600;
   width: 78%;
@@ -215,21 +213,21 @@ a {
 }
 
 .signup-btn:disabled {
-  color: #AFB1B3;
-  border-color: #AFB1B3;
+  color: #afb1b3;
+  border-color: #afb1b3;
   opacity: 0.6;
 }
 
 .auth-msg {
   margin-top: 20px;
   margin-left: 20px;
-  color: #AFB1B3;
+  color: #afb1b3;
   font-size: 16px;
   font-weight: 400;
 }
 
 .auth-link {
-  color: #3C87F0 !important;
+  color: #3c87f0 !important;
   cursor: pointer;
   font-weight: 400;
 }
@@ -284,7 +282,7 @@ a {
   background: white;
   display: flex;
   justify-content: space-between;
-  border: 1px solid #AFB1B3;
+  border: 1px solid #afb1b3;
   border-radius: 2px;
   padding: 8px 12px;
   width: 80%;
@@ -294,16 +292,16 @@ a {
 }
 
 .auth-option button span {
-  color: #04396A;
+  color: #04396a;
 }
 
 .auth-option button svg {
-  color: #04396A;
+  color: #04396a;
   font-size: 18px;
 }
 
 .auth-option button:hover {
-  background: #F0F0F0;
+  background: #f0f0f0;
 }
 
 .auth-option button:nth-child(4),
@@ -319,7 +317,7 @@ a {
 
 .auth-option button:nth-child(4) svg,
 .auth-option button:nth-child(5) svg {
-  color: #AFB1B3;
+  color: #afb1b3;
   font-size: 18px;
 }
 
@@ -328,7 +326,7 @@ a {
 }
 
 .speciality-option button svg {
-  color: #04396A !important;
+  color: #04396a !important;
 }
 
 .header-title {
@@ -793,11 +791,11 @@ a {
   padding: 10px 22px;
   border-radius: 10px;
   font-size: 18px;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .delete-p:hover {
-  opacity: .8;
+  opacity: 0.8;
 }
 
 .delete-u {
@@ -812,8 +810,6 @@ a {
     transform: rotate(360deg);
   }
 }
-
-
 
 /*--------------extra small----------------*/
 @media screen and (max-width: 600px) {

@@ -20,7 +20,7 @@ const EmailConfirmation = () => {
         navigate("/auth/complete_submition");
       }
     }
-    setCode(code)
+    setCode(code);
   };
 
   const handleSubmit = (event) => {
@@ -50,10 +50,7 @@ const EmailConfirmation = () => {
           boxShadow: "0 0 10px rgba(0, 0, 0, 0.3)",
         }}
       >
-        <form
-          onSubmit={handleSubmit}
-          className="auth-form email-confirmation"
-        >
+        <form onSubmit={handleSubmit} className="auth-form email-confirmation">
           <span>We sent a launch code to your email </span>
           <label>Enter code</label>
           <input type="text" onChange={handleCodeChange} maxLength={6} />

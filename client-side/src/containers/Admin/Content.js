@@ -1,10 +1,10 @@
 import React from "react";
 import { Box, Stack } from "@mui/material";
 import { images } from "../../constants";
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from "react-router-dom";
 
 const Content = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   return (
     <Box sx={{ display: "flex", justifyContent: "center", mx: 10 }}>
       <Box
@@ -31,9 +31,9 @@ const Content = () => {
             py: 1,
             mr: { xs: 0, md: 4 },
             mt: 2,
-            cursor: 'pointer',
+            cursor: "pointer",
           }}
-          onClick={() => navigate('/admin/dashboard')}
+          onClick={() => navigate("/admin/dashboard")}
         >
           <h2
             style={{ color: "#04396A", fontSize: "32px", textAlign: "center" }}
@@ -58,9 +58,9 @@ const Content = () => {
             py: 1,
             mr: { xs: 0, md: 4 },
             mt: 2,
-            cursor: 'pointer',
+            cursor: "pointer",
           }}
-          onClick={() => navigate('/admin/notification')}
+          onClick={() => navigate("/admin/notification")}
         >
           <h2
             style={{ color: "#04396A", fontSize: "32px", textAlign: "center" }}
@@ -85,9 +85,9 @@ const Content = () => {
             py: 1,
             mr: { xs: 0, md: 4 },
             mt: 2,
-            cursor: 'pointer',
+            cursor: "pointer",
           }}
-          onClick={() => navigate('/admin/reported_posts')}
+          onClick={() => navigate("/admin/reported_posts")}
         >
           <h2
             style={{ color: "#04396A", fontSize: "32px", textAlign: "center" }}
@@ -112,9 +112,9 @@ const Content = () => {
             py: 1,
             mr: { xs: 0, md: 4 },
             mt: 2,
-            cursor: 'pointer',
+            cursor: "pointer",
           }}
-          onClick={() => navigate('/admin/posts')}
+          onClick={() => navigate("/admin/posts")}
         >
           <h2
             style={{ color: "#04396A", fontSize: "32px", textAlign: "center" }}
@@ -139,9 +139,9 @@ const Content = () => {
             py: 1,
             mr: { xs: 0, md: 4 },
             mt: 2,
-            cursor: 'pointer',
+            cursor: "pointer",
           }}
-          onClick={() => navigate('/admin/users')}
+          onClick={() => navigate("/admin/users")}
         >
           <h2
             style={{ color: "#04396A", fontSize: "32px", textAlign: "center" }}

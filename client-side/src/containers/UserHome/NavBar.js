@@ -51,7 +51,7 @@ const NavBar = () => {
   const getUser = async () => {
     const { data } = await userServices.getOne(loggedUser.id);
     setUser(data);
-    if(data.notifications.length > 0) setBubbleToggle(true)
+    if (data.notifications.length > 0) setBubbleToggle(true);
   };
 
   useEffect(() => {
@@ -65,7 +65,7 @@ const NavBar = () => {
   const handleNotiClick = async () => {
     if (user?.notifications.length > 0) {
       setNotificationToggle(!notificationToggle);
-      setBubbleToggle(false)
+      setBubbleToggle(false);
       const resp = await userServices.deleteNotifications(loggedUser.token);
     }
   };

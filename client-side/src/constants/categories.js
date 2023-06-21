@@ -5,27 +5,23 @@ import { FaUserAlt } from "react-icons/fa";
 import { IoMdSettings } from "react-icons/io";
 import { MdLogout } from "react-icons/md";
 
-
 const style = {
-    fontSize: '21px',
-    marginRight: '20px',
-}
+  fontSize: "21px",
+  marginRight: "20px",
+};
 
 export const homeCategory = [
-    {name: 'Latest', icon: <MdOutlineTipsAndUpdates style={style} /> },
-    {name: 'Database', icon: <FaDatabase style={style} /> },
-]
+  { name: "Latest", icon: <MdOutlineTipsAndUpdates style={style} /> },
+  { name: "Database", icon: <FaDatabase style={style} /> },
+];
 
 export const profileCategory = [
-    {name: 'Profile', icon: <FaUserAlt style={style} /> },
-    {name: 'Setting', icon: <IoMdSettings style={style} /> },
-]
+  { name: "Profile", icon: <FaUserAlt style={style} /> },
+  { name: "Setting", icon: <IoMdSettings style={style} /> },
+];
 
 export const toggleCategory = [
-    {name: 'Profile', icon: <FaUserAlt style={style} /> },
-    {name: 'Settings', icon: <IoMdSettings style={style} /> },
-    {name: 'Logout', icon: <MdLogout style={style} /> },
-]
-
-
-
+  { name: "Profile", icon: <FaUserAlt style={style} /> },
+  { name: "Settings", icon: <IoMdSettings style={style} /> },
+  { name: "Logout", icon: <MdLogout style={style} /> },
+];

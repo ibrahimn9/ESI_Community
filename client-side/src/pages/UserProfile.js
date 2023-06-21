@@ -22,14 +22,14 @@ const UserProfile = () => {
   const [user, setUser] = useState();
   const [isFollowing, setIsFollowing] = useState(false);
   const [posts, setPosts] = useState([]);
-  const [postsLength, setPostsLength] = useState(0)
+  const [postsLength, setPostsLength] = useState(0);
   const [users, setUsers] = useState([]);
   const [selectPost, setSelectPost] = useState(true);
   const { id } = useParams();
   const loggedUser = JSON.parse(window.localStorage.getItem("loggedUser"));
-  const loggedId = loggedUser.id; 
-  const navigate = useNavigate()
-  const selectedColor = user?.brandColor || '#000000'
+  const loggedId = loggedUser.id;
+  const navigate = useNavigate();
+  const selectedColor = user?.brandColor || "#000000";
 
   const getUser = async () => {
     const { data } = await userServices.getOne(id);
@@ -38,7 +38,6 @@ const UserProfile = () => {
       setIsFollowing(true);
     }
   };
-
 
   const getUsers = async () => {
     const { data } = await userServices.getAll();
@@ -62,7 +61,7 @@ const UserProfile = () => {
       userId: loggedUser.id,
       text: `You reseived a follow !, you got <span className='b'>+15 XP</span> for that`,
     };
-    const  resp  = await userServices.addNotification(
+    const resp = await userServices.addNotification(
       notification,
       loggedUser.token,
       user.id
@@ -96,7 +95,9 @@ const UserProfile = () => {
           mb: 4,
         }}
       >
-        <Box sx={{ background: selectedColor, height: "140px", width: "100%" }} />
+        <Box
+          sx={{ background: selectedColor, height: "140px", width: "100%" }}
+        />
         <Box
           sx={{
             background: "#FDFDFD",
@@ -112,15 +113,15 @@ const UserProfile = () => {
             alignItems: "center",
           }}
         >
-            <img
-              src={
-                user?.pic
-                  ? `https://drive.google.com/uc?export=view&id=${user?.pic}`
-                  : images.defaultUserPic
-              }
-              className="profile-pic"
-              style={{ border: `10px solid ${selectedColor}`}}
-            />
+          <img
+            src={
+              user?.pic
+                ? `https://drive.google.com/uc?export=view&id=${user?.pic}`
+                : images.defaultUserPic
+            }
+            className="profile-pic"
+            style={{ border: `10px solid ${selectedColor}` }}
+          />
           {loggedId !== id && !isFollowing && (
             <button
               style={{
@@ -143,7 +144,7 @@ const UserProfile = () => {
                 background: "#F2C344",
               }}
               className="post-btn btn"
-              onClick={() => navigate('/settings')}
+              onClick={() => navigate("/settings")}
             >
               Edit profile
             </button>
@@ -170,9 +171,7 @@ const UserProfile = () => {
           >
             {user?.name}
           </h1>
-          <p style={{ textAlign: "center", margin: "0 30px" }}>
-            {user?.bio}
-          </p>
+          <p style={{ textAlign: "center", margin: "0 30px" }}>{user?.bio}</p>
           <Stack
             direction="row"
             sx={{
@@ -232,7 +231,11 @@ const UserProfile = () => {
               <span className="tags">followers</span>
             </Box>
             <Box sx={{ mr: 2 }}>
-              <span>{posts.filter(p => p.user === user?.id).reduce((sum, p) => sum + 1, 0)}</span>
+              <span>
+                {posts
+                  .filter((p) => p.user === user?.id)
+                  .reduce((sum, p) => sum + 1, 0)}
+              </span>
               <span className="tags">posts published</span>
             </Box>
             <Box sx={{ mr: 2 }}>
@@ -275,11 +278,11 @@ const UserProfile = () => {
                 <Post key={`${post.id}`} post={post} author={user} />
               ))}
           {!selectPost &&
-            user
-              ?.bookmarks.map((postId) => { 
+            user?.bookmarks.map((postId) => {
               const post = posts?.find((p) => p.id === postId);
               const author = users?.find((u) => u.id === post?.user);
-              if(post && author) return <Post key={`${postId}`} post={post} author={author} />;     
+              if (post && author)
+                return <Post key={`${postId}`} post={post} author={author} />;
             })}
         </Box>
       </Box>

@@ -1,8 +1,8 @@
-import React from 'react'
-import NavBar from '../containers/Home/NavBar'
+import React from "react";
+import NavBar from "../containers/Home/NavBar";
 
 const Authentication = () => {
-  console.log(NavBar.signup)
-}
+  console.log(NavBar.signup);
+};
 
-export default Authentication
+export default Authentication;

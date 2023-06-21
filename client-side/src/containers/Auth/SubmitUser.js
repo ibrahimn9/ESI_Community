@@ -18,9 +18,6 @@ const SubmitUser = () => {
   const [isLoading, setIsLoading] = useState(false);
   const newUser = useSelector((state) => state.user);
 
-
-
-
   const handleSubmit = (e) => {
     e.preventDefault();
   };
@@ -32,13 +29,13 @@ const SubmitUser = () => {
     file.append("name", name);
     file.append("password", password);
     file.append("email", email);
-      const { data } = await userServices.createNewUser(file);
-      dispatch(createUser(data));
-      const { id } = data;
-      const res = await userServices.login({ email, password });
-      if (data) setIsLoading(false);
-      window.localStorage.setItem("loggedUser", JSON.stringify(res.data));
-      navigate(`/user_home/${id}`);
+    const { data } = await userServices.createNewUser(file);
+    dispatch(createUser(data));
+    const { id } = data;
+    const res = await userServices.login({ email, password });
+    if (data) setIsLoading(false);
+    window.localStorage.setItem("loggedUser", JSON.stringify(res.data));
+    navigate(`/user_home/${id}`);
   };
 
   const handleProfilePictureChange = (event) => {
@@ -158,7 +155,11 @@ const SubmitUser = () => {
             onClick={handleLogin}
             className="login-btn btn"
             disabled={!file || !classOption}
-            style={{ display: "flex", alignItems: "center", justifyContent: 'center' }}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
           >
             Create account
             {isLoading && <BiLoaderAlt className="loading" />}

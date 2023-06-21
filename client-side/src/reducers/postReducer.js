@@ -4,7 +4,7 @@ const postReducer = (state = [], action) => {
     case "FETCH_POSTS":
       return payload;
     case "UPDATE_POST":
-      state = state?.map(post => post.id === payload.id ? payload : post);
+      state = state?.map((post) => (post.id === payload.id ? payload : post));
     default:
       return state;
   }
@@ -12,18 +12,16 @@ const postReducer = (state = [], action) => {
 
 export const fetchPosts = (content) => {
   return {
-    type: 'FETCH_POSTS',
+    type: "FETCH_POSTS",
     payload: content,
-  }
-}
+  };
+};
 
 export const updatePost = (updatedPost) => {
   return {
-    type: 'UPDATE_POST',
+    type: "UPDATE_POST",
     payload: updatedPost,
-  }
-}
-
-
+  };
+};
 
 export default postReducer;
