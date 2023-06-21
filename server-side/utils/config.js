@@ -2,14 +2,15 @@ require("dotenv").config();
 
 const PORT = process.env.PORT;
 const SECRET = process.env.SECRET;
-const MONGODB_URI = process.env.MONGODB_URI
-const USER_URI = process.env.USER_URI
-const POST_URI = process.env.POST_URI
+const MONGODB_URI = process.env.MONGODB_URI;
+const USER_URI = process.env.USER_URI;
+const POST_URI = process.env.POST_URI;
 // Google service account key used to store uploaded files on Drive
 const DRIVE_KEY_FILE = process.env.DRIVE_KEY_FILE || "./googlekey.json";
 const DRIVE_UPLOAD_FOLDER_ID = process.env.DRIVE_UPLOAD_FOLDER_ID;
 // key of the account that owns the shared document database on Drive
-const DATABASE_DRIVE_KEY_FILE = process.env.DATABASE_DRIVE_KEY_FILE || DRIVE_KEY_FILE;
+const DATABASE_DRIVE_KEY_FILE =
+  process.env.DATABASE_DRIVE_KEY_FILE || DRIVE_KEY_FILE;
 // address of the web app, used in links sent by e-mail
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
 // outgoing mail
@@ -17,7 +18,8 @@ const SMTP_HOST = process.env.SMTP_HOST;
 const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
 const SMTP_USER = process.env.SMTP_USER;
 const SMTP_PASSWORD = process.env.SMTP_PASSWORD;
-const MAIL_FROM = process.env.MAIL_FROM || "ESI Community <no-reply@esi-community.local>";
+const MAIL_FROM =
+  process.env.MAIL_FROM || "ESI Community <no-reply@esi-community.local>";
 module.exports = {
   MONGODB_URI,
   USER_URI,

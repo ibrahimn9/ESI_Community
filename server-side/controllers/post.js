@@ -8,11 +8,9 @@ const googleDrive = require("../utils/googleDrive");
 const multerService = require("../utils/multerService");
 const { google } = require("googleapis");
 
-
-
 const Post = require("../models/post");
 const User = require("../models/user");
-const upload = require('../utils/upload_file_to_folder')
+const upload = require("../utils/upload_file_to_folder");
 
 postRouter.get("/", async (req, res) => {
   const posts = await Post.find({});
@@ -33,8 +31,17 @@ postRouter.get("/:id", (req, res, next) => {
 
 postRouter.post("/", multerService.upload.single("file"), async (req, res) => {
   const file = req.file;
-  const { title, description, year, speciality, semester, module, folder, fileSize } = req.body;
-  const tags = JSON.parse(req.body.tags)
+  const {
+    title,
+    description,
+    year,
+    speciality,
+    semester,
+    module,
+    folder,
+    fileSize,
+  } = req.body;
+  const tags = JSON.parse(req.body.tags);
   const token = req.header("Authorization").split(" ")[1];
 
   try {
@@ -75,8 +82,8 @@ postRouter.post("/", multerService.upload.single("file"), async (req, res) => {
     });
 
     const savedPost = await post.save();
-    let postId = savedPost._id.toString()
-    user.posts = user.posts.concat(postId)
+    let postId = savedPost._id.toString();
+    user.posts = user.posts.concat(postId);
     const savedUser = await user.save();
     return res.status(201).send(savedPost);
   } catch (error) {
@@ -87,7 +94,7 @@ postRouter.post("/", multerService.upload.single("file"), async (req, res) => {
 
 postRouter.put("/:id", async (req, res) => {
   const post = req.body;
-  
+
   const updatedPost = await Post.findByIdAndUpdate(req.params.id, post, {
     new: true,
   });
@@ -161,31 +168,26 @@ postRouter.put("/down/:postId", async (req, res) => {
   }
 });
 
-
-
-
-
-
-
-
-
-
-postRouter.post('/upload', async (req, res, next) => {
+postRouter.post("/upload", async (req, res, next) => {
   const classInput = req.body.classInput;
   const fileUrl = req.body.fileUrl;
   const semestere = req.body.semestere;
-  const type = req.body.type
-  const module = req.body.module
+  const type = req.body.type;
+  const module = req.body.module;
   try {
     const auth = upload.authenticateGoogle();
-    const folderId = await upload.find_folder_by_name(classInput, semestere, module, type, auth);
+    const folderId = await upload.find_folder_by_name(
+      classInput,
+      semestere,
+      module,
+      type,
+      auth
+    );
     upload.uploadFileToDrive(fileUrl, folderId, auth);
-    res.send("roh")
-  }
-  catch (error) {
-    res.send("matrohch")
+    res.send("roh");
+  } catch (error) {
+    res.send("matrohch");
   }
 });
-
 
 module.exports = postRouter;

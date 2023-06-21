@@ -4,14 +4,17 @@
   "private": true,
   "description": "Share and find course documents between ESI SBA students",
   "scripts": {
-    "install:all": "npm ci --prefix server-side && npm ci --prefix client-side",
+    "install:all": "npm ci && npm ci --prefix server-side && npm ci --prefix client-side",
     "dev": "concurrently -n api,web -c blue,magenta \"npm run dev --prefix server-side\" \"npm start --prefix client-side\"",
-    "build": "npm run build --prefix client-side"
+    "build": "npm run build --prefix client-side",
+    "format": "prettier --write server-side",
+    "format:check": "prettier --check server-side"
   },
   "engines": {
     "node": ">=18"
   },
   "devDependencies": {
-    "concurrently": "8.2.0"
+    "concurrently": "8.2.0",
+    "prettier": "2.8.8"
   }
 }

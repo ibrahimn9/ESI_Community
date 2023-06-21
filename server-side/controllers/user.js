@@ -8,8 +8,6 @@ const googleDrive = require("../utils/googleDrive");
 const multerService = require("../utils/multerService");
 const { google } = require("googleapis");
 
-
-
 const User = require("../models/user");
 const Post = require("../models/post");
 
@@ -30,16 +28,14 @@ userRouter.get("/:id", (req, res, next) => {
     .catch((error) => next(error));
 });
 
-userRouter.delete("/:id", async(req, res, next) => {
-
+userRouter.delete("/:id", async (req, res, next) => {
   const { id } = req.params;
   const user = await User.findById(id);
   const posts = await Post.find({});
-  posts = posts.filter(p => p.user !== user.id)
-  await posts.save()
+  posts = posts.filter((p) => p.user !== user.id);
+  await posts.save();
   await User.findByIdAndRemove(id);
   res.status(204).json("deleted");
-   
 });
 
 userRouter.post("/", multerService.upload.single("file"), async (req, res) => {
@@ -127,9 +123,12 @@ userRouter.post("/update_password", async (req, res) => {
   }
   const user = await User.findById(decodedToken.id);
 
-  const passwordCorrect = await bcrypt.compare(body.currPassword, user.passwordHash);
+  const passwordCorrect = await bcrypt.compare(
+    body.currPassword,
+    user.passwordHash
+  );
 
-  if (! passwordCorrect ) {
+  if (!passwordCorrect) {
     return res.json({
       error: "invalid password",
     });
@@ -138,7 +137,7 @@ userRouter.post("/update_password", async (req, res) => {
   const saltRounds = 10;
   const passwordHash = await bcrypt.hash(body.password, saltRounds);
 
-  user.passwordHash = passwordHash 
+  user.passwordHash = passwordHash;
 
   const savedUser = await user.save();
   res.json(savedUser);
@@ -147,13 +146,12 @@ userRouter.post("/update_password", async (req, res) => {
 userRouter.post("/change_password", async (req, res) => {
   const body = req.body;
 
-
-  const user = await User.findOne({ email: emailReq});
+  const user = await User.findOne({ email: emailReq });
 
   const saltRounds = 10;
   const passwordHash = await bcrypt.hash(body.password, saltRounds);
 
-  user.passwordHash = passwordHash 
+  user.passwordHash = passwordHash;
 
   const savedUser = await user.save();
   return res.json(savedUser);
@@ -350,10 +348,9 @@ userRouter.post("/send-message", (req, res) => {
   res.status(200).json({ message: "message sent successfully" });
 });
 
-userRouter.post('/deletenotifications', async(req, res) => {
+userRouter.post("/deletenotifications", async (req, res) => {
   const token = req.header("Authorization").split(" ")[1];
   const decodedToken = jwt.verify(token, config.SECRET);
-
 
   if (!decodedToken) {
     return res.status(400);
@@ -361,17 +358,16 @@ userRouter.post('/deletenotifications', async(req, res) => {
 
   const user = await User.findById(decodedToken.id);
 
-  user.notifications = []
+  user.notifications = [];
   const savdedUser = await user.save();
   return res.json({ message: "deleted successfully" });
-})
+});
 
-userRouter.put('/add_notification/:id', async(req, res) => {
+userRouter.put("/add_notification/:id", async (req, res) => {
   const token = req.header("Authorization").split(" ")[1];
-  const { id } = req.params 
+  const { id } = req.params;
   const notification = req.body;
   const decodedToken = jwt.verify(token, config.SECRET);
-
 
   if (!decodedToken) {
     return res.status(400);
@@ -379,33 +375,29 @@ userRouter.put('/add_notification/:id', async(req, res) => {
 
   const user = await User.findById(id);
 
-  user.notifications = user.notifications.concat(notification)
+  user.notifications = user.notifications.concat(notification);
   const savedUser = await user.save();
   return res.json({ message: "added successfully" });
-})
-
-
-
+});
 
 let tokenorg;
 let emailReq;
 userRouter.post("/forgetedpassword", async (req, res) => {
   const { email } = req.body;
-  emailReq = email
-  console.log(emailReq)
-  tokenorg = await validator.forgetPassword(email)
+  emailReq = email;
+  console.log(emailReq);
+  tokenorg = await validator.forgetPassword(email);
   return res.json({ tokenorg });
 });
 
-userRouter.post('/forget_password', async (req, res) => {
+userRouter.post("/forget_password", async (req, res) => {
+  const { token } = req.body;
 
-  const { token } = req.body
-  
   if (token !== tokenorg) {
-    return res.json({refused: true});
+    return res.json({ refused: true });
   } else {
-    tokenorg = null
-    return res.json({refused: false});
+    tokenorg = null;
+    return res.json({ refused: false });
   }
 });
 

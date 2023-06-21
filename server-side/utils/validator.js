@@ -3,11 +3,10 @@ const passwordValidator = require("password-validator");
 const mailer = require("./mailer");
 const config = require("./config");
 
-
 const User = require("../models/user");
-const Admin = require("../models/admin")
+const Admin = require("../models/admin");
 
-const uuid = require('uuid');
+const uuid = require("uuid");
 
 const verifyEmail = async (email) => {
   const isValid = emailValidator.validate(email);
@@ -15,13 +14,15 @@ const verifyEmail = async (email) => {
   const isEmailSchoolDomin = domain === "esi-sba.dz";
   const userEmail = await User.findOne({ email });
 
-  const admin = await Admin.findOne({})
-  const isInBlackList = admin.blackList?.includes(email)
+  const admin = await Admin.findOne({});
+  const isInBlackList = admin.blackList?.includes(email);
 
   const IsExist = userEmail ? true : false;
-  return { valid: isValid && isEmailSchoolDomin && !isInBlackList, exist: IsExist };
+  return {
+    valid: isValid && isEmailSchoolDomin && !isInBlackList,
+    exist: IsExist,
+  };
 };
-
 
 const verifyPassword = (password) => {
   const passwordSchema = new passwordValidator();
