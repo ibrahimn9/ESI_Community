@@ -90,7 +90,7 @@ adminRouter.post("/sendNotification", async (req, res) => {
   }
   const { message } = req.body;
   const users = await User.find({});
-  for (i = 0; i < users.length; i++) {
+  for (let i = 0; i < users.length; i++) {
     users[i].notifications = users[i].notifications.concat({ text: message });
     await users[i].save();
   }
