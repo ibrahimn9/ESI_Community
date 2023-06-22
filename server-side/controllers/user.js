@@ -28,14 +28,16 @@ userRouter.get("/:id", (req, res, next) => {
     .catch((error) => next(error));
 });
 
-userRouter.delete("/:id", async (req, res, next) => {
+userRouter.delete("/:id", async (req, res) => {
   const { id } = req.params;
   const user = await User.findById(id);
-  const posts = await Post.find({});
-  posts = posts.filter((p) => p.user !== user.id);
-  await posts.save();
+  if (!user) {
+    return res.status(404).json({ error: "user not found" });
+  }
+  // the account's documents go with it
+  await Post.deleteMany({ user: user.id });
   await User.findByIdAndRemove(id);
-  res.status(204).json("deleted");
+  return res.status(204).end();
 });
 
 userRouter.post("/", multerService.upload.single("file"), async (req, res) => {
