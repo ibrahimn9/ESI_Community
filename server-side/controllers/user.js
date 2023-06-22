@@ -233,7 +233,7 @@ userRouter.post("/login", async (req, res) => {
     id: user._id,
   };
 
-  token = jwt.sign(userForToken, process.env.SECRET);
+  const token = jwt.sign(userForToken, process.env.SECRET);
   res.status(200).json({ token, email: user.email, id: user._id });
 });
 
