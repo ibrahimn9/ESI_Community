@@ -1,5 +1,4 @@
 const jwt = require("jsonwebtoken");
-const validator = require("../utils/validator");
 const config = require("../utils/config");
 
 const postRouter = require("express").Router();
@@ -84,7 +83,7 @@ postRouter.post("/", multerService.upload.single("file"), async (req, res) => {
     const savedPost = await post.save();
     let postId = savedPost._id.toString();
     user.posts = user.posts.concat(postId);
-    const savedUser = await user.save();
+    await user.save();
     return res.status(201).send(savedPost);
   } catch (error) {
     console.log(error);
@@ -168,7 +167,7 @@ postRouter.put("/down/:postId", async (req, res) => {
   }
 });
 
-postRouter.post("/upload", async (req, res, next) => {
+postRouter.post("/upload", async (req, res) => {
   const classInput = req.body.classInput;
   const fileUrl = req.body.fileUrl;
   const semestere = req.body.semestere;

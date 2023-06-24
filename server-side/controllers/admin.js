@@ -55,7 +55,7 @@ adminRouter.post("/deletePost", async (req, res) => {
   admin.postsForCheck = admin.postsForCheck.filter((elm) => elm.id !== id);
   await admin.save();
   await user.save();
-  const postmodified = await Post.findByIdAndDelete(id);
+  await Post.findByIdAndDelete(id);
   return res.json({ message: "post deleted succeffuly" });
 });
 

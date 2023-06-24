@@ -361,7 +361,7 @@ userRouter.post("/deletenotifications", async (req, res) => {
   const user = await User.findById(decodedToken.id);
 
   user.notifications = [];
-  const savdedUser = await user.save();
+  await user.save();
   return res.json({ message: "deleted successfully" });
 });
 
@@ -378,7 +378,7 @@ userRouter.put("/add_notification/:id", async (req, res) => {
   const user = await User.findById(id);
 
   user.notifications = user.notifications.concat(notification);
-  const savedUser = await user.save();
+  await user.save();
   return res.json({ message: "added successfully" });
 });
 
