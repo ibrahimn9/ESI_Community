@@ -10,7 +10,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "atlas": "^1.0.0-alpha.0",
     "axios": "^1.4.0",
