@@ -2,7 +2,11 @@ require("dotenv").config();
 
 const PORT = process.env.PORT;
 const SECRET = process.env.SECRET;
-const MONGODB_URI = process.env.MONGODB_URI;
+// tests run against their own database
+const MONGODB_URI =
+  process.env.NODE_ENV === "test"
+    ? process.env.TEST_MONGODB_URI
+    : process.env.MONGODB_URI;
 const USER_URI = process.env.USER_URI;
 const POST_URI = process.env.POST_URI;
 // Google service account key used to store uploaded files on Drive
