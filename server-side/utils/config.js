@@ -1,14 +1,12 @@
 require("dotenv").config();
 
-const PORT = process.env.PORT;
+const PORT = Number(process.env.PORT || 3001);
 const SECRET = process.env.SECRET;
 // tests run against their own database
 const MONGODB_URI =
   process.env.NODE_ENV === "test"
     ? process.env.TEST_MONGODB_URI
     : process.env.MONGODB_URI;
-const USER_URI = process.env.USER_URI;
-const POST_URI = process.env.POST_URI;
 // Google service account key used to store uploaded files on Drive
 const DRIVE_KEY_FILE = process.env.DRIVE_KEY_FILE || "./googlekey.json";
 const DRIVE_UPLOAD_FOLDER_ID = process.env.DRIVE_UPLOAD_FOLDER_ID;
@@ -26,8 +24,6 @@ const MAIL_FROM =
   process.env.MAIL_FROM || "ESI Community <no-reply@esi-community.local>";
 module.exports = {
   MONGODB_URI,
-  USER_URI,
-  POST_URI,
   SECRET,
   PORT,
   DRIVE_KEY_FILE,
