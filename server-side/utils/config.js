@@ -22,6 +22,11 @@ const SMTP_USER = process.env.SMTP_USER;
 const SMTP_PASSWORD = process.env.SMTP_PASSWORD;
 const MAIL_FROM =
   process.env.MAIL_FROM || "ESI Community <no-reply@esi-community.local>";
+const REQUIRED = ["MONGODB_URI", "SECRET"];
+
+// Names of the required settings that are missing.
+const missingSettings = (values) => REQUIRED.filter((key) => !values[key]);
+
 module.exports = {
   MONGODB_URI,
   SECRET,
@@ -35,4 +40,5 @@ module.exports = {
   SMTP_PASSWORD,
   MAIL_FROM,
   CLIENT_URL,
+  missingSettings,
 };
