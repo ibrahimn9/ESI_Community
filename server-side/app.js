@@ -4,6 +4,7 @@ const app = express();
 const cors = require("cors");
 
 const logger = require("./utils/logger");
+const middleware = require("./utils/middleware");
 const mongoose = require("mongoose");
 const morgan = require("morgan");
 
@@ -37,5 +38,8 @@ app.use(express.json());
 app.use("/api/user", userRouter);
 app.use("/api/post", postRouter);
 app.use("/api/admin", adminRouter);
+
+app.use(middleware.unknownEndpoint);
+app.use(middleware.errorHandler);
 
 module.exports = app;
