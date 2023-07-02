@@ -1,5 +1,7 @@
 const config = require("./utils/config");
 const express = require("express");
+// errors thrown in async route handlers reach the error handler
+require("express-async-errors");
 const app = express();
 const cors = require("cors");
 
