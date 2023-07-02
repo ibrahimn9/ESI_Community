@@ -19,7 +19,8 @@ const userRouter = require("./controllers/user");
 const postRouter = require("./controllers/post");
 const adminRouter = require("./controllers/admin");
 
-logger.info("connecting to", config.MONGODB_URI);
+// the connection string is not logged: it can hold a password
+logger.info("connecting to the database");
 mongoose.set("strictQuery", false);
 mongoose
   .connect(config.MONGODB_URI, {
