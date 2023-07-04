@@ -1,5 +1,4 @@
-const jwt = require("jsonwebtoken");
-const config = require("../utils/config");
+const { requireAuth } = require("../utils/middleware");
 
 const postRouter = require("express").Router();
 
@@ -28,68 +27,69 @@ postRouter.get("/:id", (req, res, next) => {
     .catch((error) => next(error));
 });
 
-postRouter.post("/", multerService.upload.single("file"), async (req, res) => {
-  const file = req.file;
-  const {
-    title,
-    description,
-    year,
-    speciality,
-    semester,
-    module,
-    folder,
-    fileSize,
-  } = req.body;
-  const tags = JSON.parse(req.body.tags);
-  const token = req.header("Authorization").split(" ")[1];
-
-  try {
-    if (!file) {
-      return res.status(400).send("No file received.");
-    }
-    const decodedToken = jwt.verify(token, config.SECRET);
-    if (!decodedToken) {
-      return res.status(400);
-    }
-
-    const user = await User.findById(decodedToken.id);
-    const auth = googleDrive.authenticateGoogle();
-    const response = await googleDrive.uploadToGoogleDrive(file, auth);
-    multerService.deleteFile(file.path);
-    const fileId = response.id;
-    const driveService = google.drive({ version: "v3", auth });
-    const fileMetadata = await driveService.files.get({
-      fileId: fileId,
-      fields: "webViewLink",
-    });
-
-    const fileUrl = fileMetadata.data.webViewLink;
-    const post = new Post({
+postRouter.post(
+  "/",
+  requireAuth,
+  multerService.upload.single("file"),
+  async (req, res) => {
+    const file = req.file;
+    const {
       title,
       description,
-      tags,
-      user: user._id.toString(),
-      url: fileUrl,
-      path: {
-        year,
-        speciality,
-        semester,
-        module,
-        folder,
-      },
+      year,
+      speciality,
+      semester,
+      module,
+      folder,
       fileSize,
-    });
+    } = req.body;
+    const tags = JSON.parse(req.body.tags);
 
-    const savedPost = await post.save();
-    let postId = savedPost._id.toString();
-    user.posts = user.posts.concat(postId);
-    await user.save();
-    return res.status(201).send(savedPost);
-  } catch (error) {
-    console.log(error);
-    return res.status(500).send("Server Error");
+    try {
+      if (!file) {
+        return res.status(400).send("No file received.");
+      }
+      const decodedToken = req.auth;
+
+      const user = await User.findById(decodedToken.id);
+      const auth = googleDrive.authenticateGoogle();
+      const response = await googleDrive.uploadToGoogleDrive(file, auth);
+      multerService.deleteFile(file.path);
+      const fileId = response.id;
+      const driveService = google.drive({ version: "v3", auth });
+      const fileMetadata = await driveService.files.get({
+        fileId: fileId,
+        fields: "webViewLink",
+      });
+
+      const fileUrl = fileMetadata.data.webViewLink;
+      const post = new Post({
+        title,
+        description,
+        tags,
+        user: user._id.toString(),
+        url: fileUrl,
+        path: {
+          year,
+          speciality,
+          semester,
+          module,
+          folder,
+        },
+        fileSize,
+      });
+
+      const savedPost = await post.save();
+      let postId = savedPost._id.toString();
+      user.posts = user.posts.concat(postId);
+      await user.save();
+      return res.status(201).send(savedPost);
+    } catch (error) {
+      console.log(error);
+      return res.status(500).send("Server Error");
+    }
   }
-});
+);
 
 postRouter.put("/:id", async (req, res) => {
   const post = req.body;
@@ -100,14 +100,10 @@ postRouter.put("/:id", async (req, res) => {
   return res.json(updatedPost);
 });
 
-postRouter.put("/comment/:postId", async (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
+postRouter.put("/comment/:postId", requireAuth, async (req, res) => {
   const body = req.body;
-  const decodedToken = jwt.verify(token, config.SECRET);
+  const decodedToken = req.auth;
   const { postId } = req.params;
-  if (!decodedToken) {
-    return res.status(400);
-  }
 
   const user = await User.findById(decodedToken.id);
   const post = await Post.findById(postId);
@@ -125,15 +121,11 @@ postRouter.put("/comment/:postId", async (req, res) => {
   return res.status(200).json(comment);
 });
 
-postRouter.put("/up/:postId", async (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
-  const decodedToken = jwt.verify(token, config.SECRET);
+postRouter.put("/up/:postId", requireAuth, async (req, res) => {
+  const decodedToken = req.auth;
 
   const { postId } = req.params;
 
-  if (!decodedToken) {
-    return res.status(400);
-  }
   const post = await Post.findById(postId);
   if (!post.up.includes(decodedToken.id)) {
     post.up = post.up.concat(decodedToken.id);
@@ -145,15 +137,10 @@ postRouter.put("/up/:postId", async (req, res) => {
   }
 });
 
-postRouter.put("/down/:postId", async (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
-  const decodedToken = jwt.verify(token, config.SECRET);
+postRouter.put("/down/:postId", requireAuth, async (req, res) => {
+  const decodedToken = req.auth;
 
   const { postId } = req.params;
-
-  if (!decodedToken) {
-    return res.status(400);
-  }
 
   const post = await Post.findById(postId);
 
