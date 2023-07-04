@@ -3,6 +3,7 @@ const bcrypt = require("bcrypt");
 const validator = require("../utils/validator");
 const jwt = require("jsonwebtoken");
 const config = require("../utils/config");
+const { requireAuth } = require("../utils/middleware");
 
 const googleDrive = require("../utils/googleDrive");
 const multerService = require("../utils/multerService");
@@ -76,16 +77,13 @@ userRouter.post("/", multerService.upload.single("file"), async (req, res) => {
 
 userRouter.post(
   "/update_profile",
+  requireAuth,
   multerService.upload.single("file"),
   async (req, res) => {
     const body = req.body;
     const file = req.file;
-    const token = req.header("Authorization").split(" ")[1];
 
-    const decodedToken = jwt.verify(token, config.SECRET);
-    if (!decodedToken) {
-      return res.status(400);
-    }
+    const decodedToken = req.auth;
 
     const user = await User.findById(decodedToken.id);
 
@@ -115,14 +113,10 @@ userRouter.post(
   }
 );
 
-userRouter.post("/update_password", async (req, res) => {
+userRouter.post("/update_password", requireAuth, async (req, res) => {
   const body = req.body;
-  const token = req.header("Authorization").split(" ")[1];
 
-  const decodedToken = jwt.verify(token, config.SECRET);
-  if (!decodedToken) {
-    return res.status(400);
-  }
+  const decodedToken = req.auth;
   const user = await User.findById(decodedToken.id);
 
   const passwordCorrect = await bcrypt.compare(
@@ -235,27 +229,17 @@ userRouter.post("/login", async (req, res) => {
     id: user._id,
   };
 
-  const token = jwt.sign(userForToken, process.env.SECRET);
+  const token = jwt.sign(userForToken, config.SECRET);
   res.status(200).json({ token, email: user.email, id: user._id });
 });
 
-userRouter.post("/verify-token", (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
-  try {
-    const decodedToken = jwt.verify(token, process.env.SECRET);
-    return res.json(decodedToken);
-  } catch (err) {
-    return res.json({ error: "token missing or invalid" });
-  }
+userRouter.post("/verify-token", requireAuth, (req, res) => {
+  return res.json(req.auth);
 });
 
-userRouter.put("/follow/:userId", async (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
-  const decodedToken = jwt.verify(token, config.SECRET);
+userRouter.put("/follow/:userId", requireAuth, async (req, res) => {
+  const decodedToken = req.auth;
   const { userId } = req.params;
-  if (!decodedToken) {
-    return res.status(400);
-  }
 
   const user = await User.findById(decodedToken.id);
   const userToFollow = await User.findById(userId);
@@ -272,14 +256,9 @@ userRouter.put("/follow/:userId", async (req, res) => {
   return res.status(200).json({ message: "Followed user successfully" });
 });
 
-userRouter.put("/unfollow/:userId", async (req, res) => {
+userRouter.put("/unfollow/:userId", requireAuth, async (req, res) => {
   const { userId } = req.params;
-  const token = req.header("Authorization").split(" ")[1];
-  const decodedToken = jwt.verify(token, config.SECRET);
-
-  if (!decodedToken) {
-    return res.status(400);
-  }
+  const decodedToken = req.auth;
 
   try {
     const user = await User.findById(userId);
@@ -302,15 +281,10 @@ userRouter.put("/unfollow/:userId", async (req, res) => {
   }
 });
 
-userRouter.put("/mark/:postId", async (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
-  const decodedToken = jwt.verify(token, config.SECRET);
+userRouter.put("/mark/:postId", requireAuth, async (req, res) => {
+  const decodedToken = req.auth;
 
   const { postId } = req.params;
-
-  if (!decodedToken) {
-    return res.status(400);
-  }
 
   try {
     const user = await User.findById(decodedToken.id);
@@ -323,15 +297,10 @@ userRouter.put("/mark/:postId", async (req, res) => {
   }
 });
 
-userRouter.put("/unmark/:postId", async (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
-  const decodedToken = jwt.verify(token, config.SECRET);
+userRouter.put("/unmark/:postId", requireAuth, async (req, res) => {
+  const decodedToken = req.auth;
 
   const { postId } = req.params;
-
-  if (!decodedToken) {
-    return res.status(400);
-  }
 
   try {
     const user = await User.findById(decodedToken.id);
@@ -350,13 +319,8 @@ userRouter.post("/send-message", (req, res) => {
   res.status(200).json({ message: "message sent successfully" });
 });
 
-userRouter.post("/deletenotifications", async (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
-  const decodedToken = jwt.verify(token, config.SECRET);
-
-  if (!decodedToken) {
-    return res.status(400);
-  }
+userRouter.post("/deletenotifications", requireAuth, async (req, res) => {
+  const decodedToken = req.auth;
 
   const user = await User.findById(decodedToken.id);
 
@@ -365,15 +329,9 @@ userRouter.post("/deletenotifications", async (req, res) => {
   return res.json({ message: "deleted successfully" });
 });
 
-userRouter.put("/add_notification/:id", async (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
+userRouter.put("/add_notification/:id", requireAuth, async (req, res) => {
   const { id } = req.params;
   const notification = req.body;
-  const decodedToken = jwt.verify(token, config.SECRET);
-
-  if (!decodedToken) {
-    return res.status(400);
-  }
 
   const user = await User.findById(id);
 

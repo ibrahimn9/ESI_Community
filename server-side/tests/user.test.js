@@ -2,6 +2,7 @@ const supertest = require("supertest");
 const app = require("../app");
 const User = require("../models/user");
 const { useTestDatabase } = require("./db");
+const { createUser } = require("./helpers");
 
 const api = supertest(app);
 useTestDatabase();
@@ -39,5 +40,43 @@ describe("POST /api/user/verify-password", () => {
       .expect(200);
     expect(res.body.valid).toBe(false);
     expect(res.body.errors).toEqual(expect.arrayContaining(["min", "digits"]));
+  });
+});
+
+describe("POST /api/user/deletenotifications", () => {
+  test("needs a token", async () => {
+    await api.post("/api/user/deletenotifications").expect(401);
+  });
+
+  test("clears the notifications of the signed-in user", async () => {
+    const { user, auth } = await createUser({
+      notifications: [{ postId: "p1", text: "new comment" }],
+    });
+
+    await api
+      .post("/api/user/deletenotifications")
+      .set("Authorization", auth)
+      .expect(200);
+
+    const saved = await User.findById(user.id);
+    expect(saved.notifications).toHaveLength(0);
+  });
+});
+
+describe("POST /api/user/verify-token", () => {
+  test("returns the payload of a valid token", async () => {
+    const { user, auth } = await createUser();
+    const res = await api
+      .post("/api/user/verify-token")
+      .set("Authorization", auth)
+      .expect(200);
+    expect(res.body.id).toBe(user.id);
+  });
+
+  test("answers 401 for an invalid token", async () => {
+    await api
+      .post("/api/user/verify-token")
+      .set("Authorization", "Bearer nope")
+      .expect(401);
   });
 });
