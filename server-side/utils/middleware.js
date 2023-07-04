@@ -1,3 +1,5 @@
+const jwt = require("jsonwebtoken");
+const config = require("./config");
 const logger = require("./logger");
 
 const unknownEndpoint = (req, res) => {
@@ -24,4 +26,15 @@ const errorHandler = (error, req, res, next) => {
   }
 };
 
-module.exports = { unknownEndpoint, errorHandler };
+// Reads the bearer token and stores its payload in req.auth.
+// A missing token answers 401; a bad or expired one throws to the error handler.
+const requireAuth = (req, res, next) => {
+  const [scheme, token] = (req.get("Authorization") || "").split(" ");
+  if (!token || scheme.toLowerCase() !== "bearer") {
+    return res.status(401).json({ error: "token missing" });
+  }
+  req.auth = jwt.verify(token, config.SECRET);
+  return next();
+};
+
+module.exports = { unknownEndpoint, errorHandler, requireAuth };
