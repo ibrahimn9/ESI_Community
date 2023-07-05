@@ -26,9 +26,10 @@ adminRouter.post("/loginAdmin", async (req, res) => {
   const userForToken = {
     email: admin.email,
     id: admin._id,
+    role: "admin",
   };
 
-  const token = jwt.sign(userForToken, process.env.SECRET);
+  const token = jwt.sign(userForToken, config.SECRET);
   res.status(200).json({ token, email: admin.email, id: admin._id });
 });
 

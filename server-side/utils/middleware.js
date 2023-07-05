@@ -37,4 +37,13 @@ const requireAuth = (req, res, next) => {
   return next();
 };
 
-module.exports = { unknownEndpoint, errorHandler, requireAuth };
+// Like requireAuth, and the token must belong to an administrator.
+const requireAdmin = (req, res, next) =>
+  requireAuth(req, res, () => {
+    if (req.auth.role !== "admin") {
+      return res.status(403).json({ error: "administrators only" });
+    }
+    return next();
+  });
+
+module.exports = { unknownEndpoint, errorHandler, requireAuth, requireAdmin };
