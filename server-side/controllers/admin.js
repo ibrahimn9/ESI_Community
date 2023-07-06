@@ -30,7 +30,9 @@ adminRouter.post("/loginAdmin", async (req, res) => {
     role: "admin",
   };
 
-  const token = jwt.sign(userForToken, config.SECRET);
+  const token = jwt.sign(userForToken, config.SECRET, {
+    expiresIn: config.TOKEN_TTL,
+  });
   res.status(200).json({ token, email: admin.email, id: admin._id });
 });
 

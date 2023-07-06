@@ -2,6 +2,8 @@ require("dotenv").config();
 
 const PORT = Number(process.env.PORT || 3001);
 const SECRET = process.env.SECRET;
+// lifetime of login tokens (a number of seconds or a string such as "7d")
+const TOKEN_TTL = process.env.TOKEN_TTL || "7d";
 // tests run against their own database
 const MONGODB_URI =
   process.env.NODE_ENV === "test"
@@ -30,6 +32,7 @@ const missingSettings = (values) => REQUIRED.filter((key) => !values[key]);
 module.exports = {
   MONGODB_URI,
   SECRET,
+  TOKEN_TTL,
   PORT,
   DRIVE_KEY_FILE,
   DRIVE_UPLOAD_FOLDER_ID,
