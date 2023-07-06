@@ -4,12 +4,13 @@ const bcrypt = require("bcrypt");
 const adminRouter = require("express").Router();
 
 const config = require("../utils/config");
+const { requireAuth, requireAdmin } = require("../utils/middleware");
 
 const Admin = require("../models/admin");
 const Post = require("../models/post");
 const User = require("../models/user");
 
-adminRouter.get("/", async (req, res) => {
+adminRouter.get("/", requireAdmin, async (req, res) => {
   const admin = await Admin.findOne({});
   return res.json(admin);
 });
@@ -33,12 +34,7 @@ adminRouter.post("/loginAdmin", async (req, res) => {
   res.status(200).json({ token, email: admin.email, id: admin._id });
 });
 
-adminRouter.post("/addToPostsForCheck", async (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
-  const decodedToken = jwt.verify(token, config.SECRET);
-  if (!decodedToken) {
-    return res.status(400);
-  }
+adminRouter.post("/addToPostsForCheck", requireAuth, async (req, res) => {
   const { post } = req.body;
   const admin = await Admin.findOne({});
   admin.postsForCheck = admin.postsForCheck.concat({ ...post });
@@ -46,11 +42,10 @@ adminRouter.post("/addToPostsForCheck", async (req, res) => {
   return res.status(200).json({ message: "post added to admin succeffuly" });
 });
 
-adminRouter.post("/deletePost", async (req, res) => {
+adminRouter.post("/deletePost", requireAdmin, async (req, res) => {
   const { id } = req.body;
   const post = await Post.findById(id);
   const user = await User.findById(post.user);
-  console.log(user.posts.filter((postId) => postId !== id));
   user.posts = user.posts.filter((postId) => postId !== id);
   const admin = await Admin.findOne({});
   admin.postsForCheck = admin.postsForCheck.filter((elm) => elm.id !== id);
@@ -60,13 +55,7 @@ adminRouter.post("/deletePost", async (req, res) => {
   return res.json({ message: "post deleted succeffuly" });
 });
 
-adminRouter.post("/deleteAccount", async (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
-  const decodedToken = jwt.verify(token, config.SECRET);
-  if (!decodedToken) {
-    return res.status(400);
-  }
-
+adminRouter.post("/deleteAccount", requireAdmin, async (req, res) => {
   const { id, email } = req.body;
   const admin = await Admin.findOne({});
 
@@ -83,12 +72,7 @@ adminRouter.post("/deleteAccount", async (req, res) => {
   return res.json({ message: "account deleted" });
 });
 
-adminRouter.post("/sendNotification", async (req, res) => {
-  const token = req.header("Authorization").split(" ")[1];
-  const decodedToken = jwt.verify(token, config.SECRET);
-  if (!decodedToken) {
-    return res.status(400);
-  }
+adminRouter.post("/sendNotification", requireAdmin, async (req, res) => {
   const { message } = req.body;
   const users = await User.find({});
   for (let i = 0; i < users.length; i++) {

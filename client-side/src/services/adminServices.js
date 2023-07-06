@@ -2,8 +2,14 @@ import axios from "axios";
 
 const baseUrl = "http://localhost:3001/api/admin";
 
+// the admin token saved at login
+const authHeader = () => {
+  const loggedUser = JSON.parse(window.localStorage.getItem("loggedUser"));
+  return { headers: { Authorization: `Bearer ${loggedUser?.token}` } };
+};
+
 const getAdmin = async () => {
-  const { data } = await axios.get(`${baseUrl}`);
+  const { data } = await axios.get(`${baseUrl}`, authHeader());
   return data;
 };
 
@@ -16,7 +22,7 @@ const sendReported = async (post, token) => {
 };
 
 const deletePost = async (postId) => {
-  return axios.post(`${baseUrl}/deletePost`, postId);
+  return axios.post(`${baseUrl}/deletePost`, postId, authHeader());
 };
 
 const deleteUser = async (user, token) => {

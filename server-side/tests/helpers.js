@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/user");
+const Admin = require("../models/admin");
 
 let counter = 0;
 
@@ -20,4 +21,18 @@ const createUser = async (fields = {}) => {
   return { user, token, auth: `Bearer ${token}` };
 };
 
-module.exports = { createUser };
+// Creates the admin document and returns an admin bearer header.
+const createAdmin = async (fields = {}) => {
+  const admin = await Admin.create({
+    email: "admin@esi-sba.dz",
+    passwordHash: "not-a-real-hash",
+    ...fields,
+  });
+  const token = jwt.sign(
+    { email: admin.email, id: admin._id.toString(), role: "admin" },
+    process.env.SECRET
+  );
+  return { admin, token, auth: `Bearer ${token}` };
+};
+
+module.exports = { createUser, createAdmin };
