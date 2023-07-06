@@ -22,6 +22,7 @@ describe("GET /api/admin", () => {
       .set("Authorization", auth)
       .expect(200);
     expect(res.body.id).toBe(admin.id);
+    expect(res.body.passwordHash).toBeUndefined();
   });
 });
 
