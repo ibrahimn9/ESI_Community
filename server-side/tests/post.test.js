@@ -101,3 +101,8 @@ describe("POST /api/post", () => {
     await api.post("/api/post").expect(401);
   });
 });
+
+test("a new post is not yet in the shared database", async () => {
+  const post = await createPost();
+  expect(post.inserted).toBe(false);
+});

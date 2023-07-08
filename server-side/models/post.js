@@ -19,7 +19,8 @@ const postSchema = new mongoose.Schema(
       folder: String,
     },
     fileSize: Number,
-    inserted: { Boolean, default: false },
+    // set once the document is copied to the shared Drive database
+    inserted: { type: Boolean, default: false },
   },
   { timestamps: true }
 );
