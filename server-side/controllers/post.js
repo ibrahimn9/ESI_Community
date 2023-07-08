@@ -7,6 +7,7 @@ const multerService = require("../utils/multerService");
 const { google } = require("googleapis");
 
 const Post = require("../models/post");
+const { applyVote } = require("../utils/votes");
 const User = require("../models/user");
 const upload = require("../utils/upload_file_to_folder");
 
@@ -121,38 +122,21 @@ postRouter.put("/comment/:postId", requireAuth, async (req, res) => {
   return res.status(200).json(comment);
 });
 
-postRouter.put("/up/:postId", requireAuth, async (req, res) => {
-  const decodedToken = req.auth;
-
-  const { postId } = req.params;
-
-  const post = await Post.findById(postId);
-  if (!post.up.includes(decodedToken.id)) {
-    post.up = post.up.concat(decodedToken.id);
-    if (post.down.includes(decodedToken.id)) {
-      post.down = post.down.filter((user) => user !== decodedToken.id);
-    }
-    await post.save();
-    res.status(200);
+const vote = (direction) => async (req, res) => {
+  const post = await Post.findById(req.params.postId);
+  if (!post) {
+    return res.status(404).json({ error: "post not found" });
   }
-});
+  const { up, down, likes } = applyVote(post, req.auth.id, direction);
+  post.up = up;
+  post.down = down;
+  post.likes = likes;
+  const saved = await post.save();
+  return res.json(saved);
+};
 
-postRouter.put("/down/:postId", requireAuth, async (req, res) => {
-  const decodedToken = req.auth;
-
-  const { postId } = req.params;
-
-  const post = await Post.findById(postId);
-
-  if (!post.down.includes(decodedToken.id)) {
-    post.down = post.down.concat(decodedToken.id);
-    if (post.up.includes(decodedToken.id)) {
-      post.up = post.up.filter((user) => user !== decodedToken.id);
-    }
-    await post.save();
-    res.status(200);
-  }
-});
+postRouter.put("/up/:postId", requireAuth, vote("up"));
+postRouter.put("/down/:postId", requireAuth, vote("down"));
 
 postRouter.post("/upload", async (req, res) => {
   const classInput = req.body.classInput;

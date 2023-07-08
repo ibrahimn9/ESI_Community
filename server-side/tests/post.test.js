@@ -46,6 +46,54 @@ describe("votes", () => {
     const post = await createPost();
     await api.put(`/api/post/${direction}/${post.id}`).expect(401);
   });
+
+  test("an up vote returns the post with its new score", async () => {
+    const { user, auth } = await createUser();
+    const post = await createPost();
+
+    const res = await api
+      .put(`/api/post/up/${post.id}`)
+      .set("Authorization", auth)
+      .expect(200);
+
+    expect(res.body.up).toEqual([user.id]);
+    expect(res.body.likes).toBe(1);
+  });
+
+  test("voting up twice answers and takes the vote back", async () => {
+    const { auth } = await createUser();
+    const post = await createPost();
+    const url = `/api/post/up/${post.id}`;
+
+    await api.put(url).set("Authorization", auth).expect(200);
+    const res = await api.put(url).set("Authorization", auth).expect(200);
+
+    expect(res.body.up).toEqual([]);
+    expect(res.body.likes).toBe(0);
+  });
+
+  test("a down vote replaces an up vote", async () => {
+    const { user, auth } = await createUser();
+    const post = await createPost({ up: [] });
+    await api.put(`/api/post/up/${post.id}`).set("Authorization", auth);
+
+    const res = await api
+      .put(`/api/post/down/${post.id}`)
+      .set("Authorization", auth)
+      .expect(200);
+
+    expect(res.body.up).toEqual([]);
+    expect(res.body.down).toEqual([user.id]);
+    expect(res.body.likes).toBe(-1);
+  });
+
+  test("an unknown post answers 404", async () => {
+    const { auth } = await createUser();
+    await api
+      .put("/api/post/up/64a1f0c2e4b0a1b2c3d4e5f6")
+      .set("Authorization", auth)
+      .expect(404);
+  });
 });
 
 describe("POST /api/post", () => {
