@@ -240,47 +240,41 @@ userRouter.post("/verify-token", requireAuth, (req, res) => {
 });
 
 userRouter.put("/follow/:userId", requireAuth, async (req, res) => {
-  const decodedToken = req.auth;
   const { userId } = req.params;
-
-  const user = await User.findById(decodedToken.id);
-  const userToFollow = await User.findById(userId);
-  if (!(user && userToFollow)) {
-    return res.status(404);
+  if (userId === req.auth.id) {
+    return res.status(400).json({ error: "you cannot follow yourself" });
   }
 
-  user.folowing = user.folowing.concat(userId);
-  userToFollow.folowers = userToFollow.folowers.concat(decodedToken.id);
+  const user = await User.findById(req.auth.id);
+  const userToFollow = await User.findById(userId);
+  if (!(user && userToFollow)) {
+    return res.status(404).json({ error: "user not found" });
+  }
 
-  await user.save();
-  await userToFollow.save();
+  if (!user.folowing.includes(userId)) {
+    user.folowing = user.folowing.concat(userId);
+    userToFollow.folowers = userToFollow.folowers.concat(req.auth.id);
+    await user.save();
+    await userToFollow.save();
+  }
 
   return res.status(200).json({ message: "Followed user successfully" });
 });
 
 userRouter.put("/unfollow/:userId", requireAuth, async (req, res) => {
   const { userId } = req.params;
-  const decodedToken = req.auth;
-
-  try {
-    const user = await User.findById(userId);
-    const unfollower = await User.findById(decodedToken.id);
-    user.folowers = user.folowers.filter(
-      (followerId) => followerId !== decodedToken.id
-    );
-
-    unfollower.folowing = unfollower.folowing.filter(
-      (followingId) => followingId !== userId
-    );
-
-    await user.save();
-    await unfollower.save();
-
-    res.status(200).json({ message: "Unfollowed user successfully" });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Internal server error" });
+  const user = await User.findById(userId);
+  const unfollower = await User.findById(req.auth.id);
+  if (!(user && unfollower)) {
+    return res.status(404).json({ error: "user not found" });
   }
+
+  user.folowers = user.folowers.filter((id) => id !== req.auth.id);
+  unfollower.folowing = unfollower.folowing.filter((id) => id !== userId);
+  await user.save();
+  await unfollower.save();
+
+  return res.status(200).json({ message: "Unfollowed user successfully" });
 });
 
 userRouter.put("/mark/:postId", requireAuth, async (req, res) => {
