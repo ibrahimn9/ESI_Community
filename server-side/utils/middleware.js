@@ -20,10 +20,14 @@ const errorHandler = (error, req, res, next) => {
       return res.status(401).json({ error: "token expired" });
     case "MulterError":
       return res.status(400).json({ error: error.message });
-    default:
-      logger.error(error);
-      return res.status(500).json({ error: "internal server error" });
+    case "MongoServerError":
+      if (error.code === 11000) {
+        return res.status(409).json({ error: "already exists" });
+      }
+      break;
   }
+  logger.error(error);
+  return res.status(500).json({ error: "internal server error" });
 };
 
 // Reads the bearer token and stores its payload in req.auth.

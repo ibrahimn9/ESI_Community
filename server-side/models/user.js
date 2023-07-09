@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const userSchema = new mongoose.Schema({
   // same bounds as the sign-up username check
   name: { type: String, required: true, minlength: 4, maxlength: 20 },
-  email: { type: String, required: true },
+  email: { type: String, required: true, unique: true },
   passwordHash: { type: String, required: true },
   class: { class: Number, specialty: String },
   pic: String,
