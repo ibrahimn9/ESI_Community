@@ -1,9 +1,10 @@
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
-  name: { type: String, minLenght: 5 },
-  email: { type: String, minLenght: 10 },
-  passwordHash: { type: String, minLenght: 8 },
+  // same bounds as the sign-up username check
+  name: { type: String, required: true, minlength: 4, maxlength: 20 },
+  email: { type: String, required: true },
+  passwordHash: { type: String, required: true },
   class: { class: Number, specialty: String },
   pic: String,
   points: { type: Number, default: 0 },

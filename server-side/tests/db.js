@@ -8,7 +8,10 @@ const clearDatabase = async () => {
 
 const useTestDatabase = () => {
   beforeAll(async () => {
-    if (mongoose.connection.readyState !== 1) {
+    // the app opens the connection; tests that skip the app open it here
+    if (mongoose.connection.readyState === 0) {
+      await mongoose.connect(process.env.TEST_MONGODB_URI);
+    } else if (mongoose.connection.readyState !== 1) {
       await mongoose.connection.asPromise();
     }
   });
