@@ -278,35 +278,26 @@ userRouter.put("/unfollow/:userId", requireAuth, async (req, res) => {
 });
 
 userRouter.put("/mark/:postId", requireAuth, async (req, res) => {
-  const decodedToken = req.auth;
-
   const { postId } = req.params;
+  const post = await Post.findById(postId);
+  if (!post) {
+    return res.status(404).json({ error: "post not found" });
+  }
 
-  try {
-    const user = await User.findById(decodedToken.id);
+  const user = await User.findById(req.auth.id);
+  if (!user.bookmarks.includes(postId)) {
     user.bookmarks = user.bookmarks.concat(postId);
     await user.save();
-    res.status(200).json({ message: "marked post successfully" });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Internal server error" });
   }
+  return res.status(200).json({ message: "marked post successfully" });
 });
 
 userRouter.put("/unmark/:postId", requireAuth, async (req, res) => {
-  const decodedToken = req.auth;
-
   const { postId } = req.params;
-
-  try {
-    const user = await User.findById(decodedToken.id);
-    user.bookmarks = user.bookmarks.filter((post) => post !== postId);
-    await user.save();
-    res.status(200).json({ message: "marked post successfully" });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Internal server error" });
-  }
+  const user = await User.findById(req.auth.id);
+  user.bookmarks = user.bookmarks.filter((id) => id !== postId);
+  await user.save();
+  return res.status(200).json({ message: "unmarked post successfully" });
 });
 
 userRouter.post("/send-message", (req, res) => {
