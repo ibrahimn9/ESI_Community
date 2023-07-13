@@ -11,6 +11,7 @@ import { FiMenu } from "react-icons/fi";
 import { SearchBar } from "../../components";
 import userServices from "../../services/userServices";
 import { userBadge } from "../../constants/userBadge";
+import plainText from "../../utils/plainText";
 
 import { toggleCategory } from "../../constants/categories";
 
@@ -174,10 +175,7 @@ const NavBar = () => {
                     key={noti.text}
                   >
                     <h4 style={{ margin: "0", marginBottom: "5px" }}>
-                      <div
-                        dangerouslySetInnerHTML={{ __html: noti.text }}
-                        className="b"
-                      ></div>
+                      <div className="b">{plainText(noti.text)}</div>
                     </h4>
                   </Box>
                 ))}
