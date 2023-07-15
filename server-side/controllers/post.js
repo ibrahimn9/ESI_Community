@@ -9,6 +9,7 @@ const { google } = require("googleapis");
 const Post = require("../models/post");
 const { applyVote } = require("../utils/votes");
 const reputation = require("../utils/reputation");
+const documentDatabase = require("../utils/documentDatabase");
 const User = require("../models/user");
 const upload = require("../utils/upload_file_to_folder");
 
@@ -134,6 +135,7 @@ const vote = (direction) => async (req, res) => {
   post.down = down;
   post.likes = likes;
   const saved = await post.save();
+  await documentDatabase.insertIfPopular(saved);
 
   // the author earns points from the change of score, never from own votes
   if (post.user && post.user !== req.auth.id) {
