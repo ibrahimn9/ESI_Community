@@ -50,71 +50,22 @@ const Post = ({ post, author }) => {
     }
   };
 
+  // the server toggles the vote, recounts the score and awards the points
+  const showVote = (updated) => {
+    setLikes(updated.likes);
+    setVotedUp(updated.up.includes(loggedUser.id));
+    setVotedDown(updated.down.includes(loggedUser.id));
+    dispatch(updatePost(updated));
+  };
+
   const handleUpClick = async () => {
-    setVotedUp(true);
-    setVotedDown(false);
-    setLikes(post.likes + 1);
-    const updatedPost = {
-      ...post,
-      likes: likes + 1,
-      up: post.up.concat(loggedUser.id),
-      down: post.down.filter((u) => u !== loggedUser.id),
-    };
-
-    dispatch(updatePost(updatedPost));
-
-    const { data } = await postService.updatePost(updatedPost);
-
-    const res = await userServices.updateUser({
-      ...author,
-      points: author.points + 3,
-    });
-    const notification = {
-      postId: post.id,
-      text: `you received an upvote on your post <span className='b'>${post.title}</span>!, you got <span className='b'>+3 XP</span> for that`,
-    };
-    const resp = await userServices.addNotification(
-      notification,
-      loggedUser.token,
-      author.id
-    );
-
-    if (post.likes + 1 === 30 && !post.inserted) {
-      const path = {
-        classInput: post.path.year,
-        fileUrl: post.url,
-        semestere: post.path.semester,
-        type: post.path.folder,
-        module: post.path.module,
-      };
-
-      const response = await postService.insertToDataBase(path);
-      const res = await postService.updatePost({
-        ...data,
-        inserted: true,
-      });
-    }
+    const { data } = await postService.addUp(post.id, loggedUser.token);
+    showVote(data);
   };
 
   const handleDownClick = async () => {
-    setVotedDown(true);
-    setVotedUp(false);
-    setLikes(post.likes - 1);
-    const updatedPost = {
-      ...post,
-      likes: likes - 1,
-      down: post.down.concat(loggedUser.id),
-      up: post.up.filter((u) => u !== loggedUser.id),
-    };
-
-    dispatch(updatePost(updatedPost));
-
-    const { data } = await postService.updatePost(updatedPost);
-
-    const res = await userServices.updateUser({
-      ...author,
-      points: author.points - 3,
-    });
+    const { data } = await postService.addDown(post.id, loggedUser.token);
+    showVote(data);
   };
 
   const handleMarkClick = async () => {
