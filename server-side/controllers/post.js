@@ -8,6 +8,7 @@ const { google } = require("googleapis");
 
 const Post = require("../models/post");
 const { applyVote } = require("../utils/votes");
+const reputation = require("../utils/reputation");
 const User = require("../models/user");
 const upload = require("../utils/upload_file_to_folder");
 
@@ -127,11 +128,27 @@ const vote = (direction) => async (req, res) => {
   if (!post) {
     return res.status(404).json({ error: "post not found" });
   }
+  const before = post.likes;
   const { up, down, likes } = applyVote(post, req.auth.id, direction);
   post.up = up;
   post.down = down;
   post.likes = likes;
   const saved = await post.save();
+
+  // the author earns points from the change of score, never from own votes
+  if (post.user && post.user !== req.auth.id) {
+    const upvoted = direction === "up" && up.includes(req.auth.id);
+    await reputation.award(
+      post.user,
+      reputation.POINTS.upvote * (likes - before),
+      upvoted
+        ? {
+            postId: post.id,
+            text: `Your post "${post.title}" received an up vote (+${reputation.POINTS.upvote} points)`,
+          }
+        : undefined
+    );
+  }
   return res.json(saved);
 };
 

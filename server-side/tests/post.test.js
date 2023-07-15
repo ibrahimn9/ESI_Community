@@ -1,6 +1,7 @@
 const supertest = require("supertest");
 const app = require("../app");
 const Post = require("../models/post");
+const User = require("../models/user");
 const { useTestDatabase } = require("./db");
 const { createUser } = require("./helpers");
 
@@ -85,6 +86,40 @@ describe("votes", () => {
     expect(res.body.up).toEqual([]);
     expect(res.body.down).toEqual([user.id]);
     expect(res.body.likes).toBe(-1);
+  });
+
+  test("an up vote gives the author points and a notification", async () => {
+    const { user: author } = await createUser();
+    const { auth } = await createUser();
+    const post = await createPost({ user: author.id });
+
+    await api.put(`/api/post/up/${post.id}`).set("Authorization", auth);
+
+    const saved = await User.findById(author.id);
+    expect(saved.points).toBe(3);
+    expect(saved.notifications[0].text).toMatch(/received an up vote/);
+  });
+
+  test("turning an up vote into a down vote takes the points back", async () => {
+    const { user: author } = await createUser();
+    const { auth } = await createUser();
+    const post = await createPost({ user: author.id });
+
+    await api.put(`/api/post/up/${post.id}`).set("Authorization", auth);
+    await api.put(`/api/post/down/${post.id}`).set("Authorization", auth);
+
+    expect((await User.findById(author.id)).points).toBe(-3);
+  });
+
+  test("voting on your own post earns nothing", async () => {
+    const { user, auth } = await createUser();
+    const post = await createPost({ user: user.id });
+
+    await api.put(`/api/post/up/${post.id}`).set("Authorization", auth);
+
+    const saved = await User.findById(user.id);
+    expect(saved.points).toBe(0);
+    expect(saved.notifications).toHaveLength(0);
   });
 
   test("an unknown post answers 404", async () => {
