@@ -116,47 +116,22 @@ const PostDetail = () => {
     }
   };
 
-  const handleUpClick = async () => {
-    setLikes(post.likes + 1);
-    setVotedUp(true);
-    setVotedDown(false);
-    const { data } = await postService.updatePost({
-      ...post,
-      likes: likes + 1,
-      up: post.up.concat(loggedUser.id),
-      down: post.down.filter((u) => u !== loggedUser.id),
-    });
-    const res = await userServices.updateUser({
-      ...user,
-      points: user.points + 3,
-    });
+  // the server toggles the vote, recounts the score and awards the points
+  const showVote = (updated) => {
+    setPost(updated);
+    setLikes(updated.likes);
+    setVotedUp(updated.up.includes(loggedUser.id));
+    setVotedDown(updated.down.includes(loggedUser.id));
+  };
 
-    const notification = {
-      postId: post?.id,
-      text: `you received an upvote on your post <span className='b'>${post.title}</span>!, you got <span className='b'>+3 XP</span> for that`,
-    };
-    const resp = await userServices.addNotification(
-      notification,
-      loggedUser.token,
-      user.id
-    );
+  const handleUpClick = async () => {
+    const { data } = await postService.addUp(post.id, loggedUser.token);
+    showVote(data);
   };
 
   const handleDownClick = async () => {
-    setLikes(post.likes - 1);
-    setVotedDown(true);
-    setVotedUp(false);
-    const { data } = await postService.updatePost({
-      ...post,
-      likes: likes - 1,
-      down: post.down.concat(loggedUser.id),
-      up: post.up.filter((u) => u !== loggedUser.id),
-    });
-
-    const { res } = await userServices.updateUser({
-      ...user,
-      points: user.points - 3,
-    });
+    const { data } = await postService.addDown(post.id, loggedUser.token);
+    showVote(data);
   };
 
   const handleProfileClick = () => {
