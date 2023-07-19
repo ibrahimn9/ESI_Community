@@ -45,26 +45,21 @@ const Post = ({ postId }) => {
     getPostAndUser();
   }, []);
 
+  // the server toggles the vote, recounts the score and awards the points
+  const showVote = (updated) => {
+    setLikes(updated.likes);
+    setVotedUp(updated.up.includes(loggedUser.id));
+    setVotedDown(updated.down.includes(loggedUser.id));
+  };
+
   const handleUpClick = async () => {
-    setVotedUp(true);
-    setVotedDown(false);
-    const { data } = await postService.updatePost({
-      ...post,
-      likes: post?.likes + 1,
-    });
-    setLikes(data.likes);
-    const { response } = await postService.addUp(post.id, loggedUser.token);
+    const { data } = await postService.addUp(post.id, loggedUser.token);
+    showVote(data);
   };
 
   const handleDownClick = async () => {
-    setVotedDown(true);
-    setVotedUp(false);
-    const { data } = await postService.updatePost({
-      ...post,
-      likes: likes - 1,
-    });
-    setLikes(data.likes);
-    const { reponse } = await postService.addDown(post.id, loggedUser.token);
+    const { data } = await postService.addDown(post.id, loggedUser.token);
+    showVote(data);
   };
 
   const handleMarkClick = async () => {
