@@ -40,4 +40,29 @@ describe("bookmarks", () => {
 
     expect((await User.findById(user.id)).bookmarks).toEqual([]);
   });
+
+  test("the author earns points once, and loses them on unmark", async () => {
+    const { user: author } = await createUser();
+    const { auth } = await createUser();
+    const post = await Post.create({ title: "EMD 2022", user: author.id });
+    const mark = `/api/user/mark/${post.id}`;
+
+    await api.put(mark).set("Authorization", auth);
+    await api.put(mark).set("Authorization", auth);
+    let saved = await User.findById(author.id);
+    expect(saved.points).toBe(10);
+    expect(saved.notifications).toHaveLength(1);
+
+    await api.put(`/api/user/unmark/${post.id}`).set("Authorization", auth);
+    await api.put(`/api/user/unmark/${post.id}`).set("Authorization", auth);
+    saved = await User.findById(author.id);
+    expect(saved.points).toBe(0);
+  });
+
+  test("bookmarking your own post earns nothing", async () => {
+    const { user, auth } = await createUser();
+    const post = await Post.create({ title: "EMD 2022", user: user.id });
+    await api.put(`/api/user/mark/${post.id}`).set("Authorization", auth);
+    expect((await User.findById(user.id)).points).toBe(0);
+  });
 });

@@ -4,6 +4,7 @@ const validator = require("../utils/validator");
 const jwt = require("jsonwebtoken");
 const config = require("../utils/config");
 const { requireAuth } = require("../utils/middleware");
+const reputation = require("../utils/reputation");
 
 const googleDrive = require("../utils/googleDrive");
 const multerService = require("../utils/multerService");
@@ -288,6 +289,12 @@ userRouter.put("/mark/:postId", requireAuth, async (req, res) => {
   if (!user.bookmarks.includes(postId)) {
     user.bookmarks = user.bookmarks.concat(postId);
     await user.save();
+    if (post.user && post.user !== req.auth.id) {
+      await reputation.award(post.user, reputation.POINTS.bookmark, {
+        postId,
+        text: `Your post "${post.title}" was bookmarked (+${reputation.POINTS.bookmark} points)`,
+      });
+    }
   }
   return res.status(200).json({ message: "marked post successfully" });
 });
@@ -295,8 +302,14 @@ userRouter.put("/mark/:postId", requireAuth, async (req, res) => {
 userRouter.put("/unmark/:postId", requireAuth, async (req, res) => {
   const { postId } = req.params;
   const user = await User.findById(req.auth.id);
-  user.bookmarks = user.bookmarks.filter((id) => id !== postId);
-  await user.save();
+  if (user.bookmarks.includes(postId)) {
+    user.bookmarks = user.bookmarks.filter((id) => id !== postId);
+    await user.save();
+    const post = await Post.findById(postId);
+    if (post?.user && post.user !== req.auth.id) {
+      await reputation.award(post.user, -reputation.POINTS.bookmark);
+    }
+  }
   return res.status(200).json({ message: "unmarked post successfully" });
 });
 
