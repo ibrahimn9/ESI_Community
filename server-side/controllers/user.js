@@ -257,6 +257,9 @@ userRouter.put("/follow/:userId", requireAuth, async (req, res) => {
     userToFollow.folowers = userToFollow.folowers.concat(req.auth.id);
     await user.save();
     await userToFollow.save();
+    await reputation.award(userId, reputation.POINTS.follow, {
+      text: `${user.name} started following you (+${reputation.POINTS.follow} points)`,
+    });
   }
 
   return res.status(200).json({ message: "Followed user successfully" });
@@ -270,10 +273,13 @@ userRouter.put("/unfollow/:userId", requireAuth, async (req, res) => {
     return res.status(404).json({ error: "user not found" });
   }
 
-  user.folowers = user.folowers.filter((id) => id !== req.auth.id);
-  unfollower.folowing = unfollower.folowing.filter((id) => id !== userId);
-  await user.save();
-  await unfollower.save();
+  if (unfollower.folowing.includes(userId)) {
+    user.folowers = user.folowers.filter((id) => id !== req.auth.id);
+    unfollower.folowing = unfollower.folowing.filter((id) => id !== userId);
+    await user.save();
+    await unfollower.save();
+    await reputation.award(userId, -reputation.POINTS.follow);
+  }
 
   return res.status(200).json({ message: "Unfollowed user successfully" });
 });

@@ -21,6 +21,19 @@ describe("PUT /api/user/follow/:userId", () => {
     expect((await User.findById(other.id)).folowers).toEqual([me.id]);
   });
 
+  test("gives the followed user points and a notification", async () => {
+    const { user: me, auth } = await createUser();
+    const { user: other } = await createUser();
+
+    await api.put(`/api/user/follow/${other.id}`).set("Authorization", auth);
+
+    const saved = await User.findById(other.id);
+    expect(saved.points).toBe(15);
+    expect(saved.notifications[0].text).toBe(
+      `${me.name} started following you (+15 points)`
+    );
+  });
+
   test("does not count the same follow twice", async () => {
     const { auth } = await createUser();
     const { user: other } = await createUser();
@@ -62,5 +75,17 @@ describe("PUT /api/user/unfollow/:userId", () => {
 
     expect((await User.findById(me.id)).folowing).toEqual([]);
     expect((await User.findById(other.id)).folowers).toEqual([]);
+  });
+
+  test("takes the follow points back only once", async () => {
+    const { auth } = await createUser();
+    const { user: other } = await createUser();
+    await api.put(`/api/user/follow/${other.id}`).set("Authorization", auth);
+    expect((await User.findById(other.id)).points).toBe(15);
+
+    await api.put(`/api/user/unfollow/${other.id}`).set("Authorization", auth);
+    await api.put(`/api/user/unfollow/${other.id}`).set("Authorization", auth);
+
+    expect((await User.findById(other.id)).points).toBe(0);
   });
 });
