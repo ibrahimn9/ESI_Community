@@ -84,35 +84,14 @@ const PostDetail = () => {
     }
   }, []);
 
+  // the server keeps the bookmark list and awards the author's points
   const handleMarkClick = async () => {
     if (!mark) {
       setMark(true);
-      const { data } = await userServices.sendMark(id, loggedUser.token);
-      if (user.id !== currUser.id) {
-        const { res } = await userServices.updateUser({
-          ...user,
-          points: user.points + 10,
-        });
-      }
-
-      const notification = {
-        postId: post?.id,
-        text: `Your post <span className='b'>${post.title}</span> was bookmarked by another user!, you got <span className='b'>+10 XP</span> for that`,
-      };
-      const resp = await userServices.addNotification(
-        notification,
-        loggedUser.token,
-        user.id
-      );
+      await userServices.sendMark(id, loggedUser.token);
     } else {
       setMark(false);
-      const { data } = await userServices.sendUnmark(id, loggedUser.token);
-      if (user.id !== currUser.id) {
-        const { res } = await userServices.updateUser({
-          ...user,
-          points: user.points - 10,
-        });
-      }
+      await userServices.sendUnmark(id, loggedUser.token);
     }
   };
 
