@@ -49,32 +49,15 @@ const UserProfile = () => {
     setPosts(posts);
   };
 
+  // the server records the follow and awards the followed user's points
   const handleFollow = async () => {
     setIsFollowing(true);
-    const { res } = await userServices.updateUser({
-      ...user,
-      points: user.points + 15,
-    });
-    const { data } = await userServices.sendFollow(id, loggedUser.token);
-
-    const notification = {
-      userId: loggedUser.id,
-      text: `You reseived a follow !, you got <span className='b'>+15 XP</span> for that`,
-    };
-    const resp = await userServices.addNotification(
-      notification,
-      loggedUser.token,
-      user.id
-    );
+    await userServices.sendFollow(id, loggedUser.token);
   };
 
   const handleUnfollow = async () => {
     setIsFollowing(false);
-    const { res } = await userServices.updateUser({
-      ...user,
-      points: user.points - 15,
-    });
-    const { data } = await userServices.sendUnfollow(id, loggedUser.token);
+    await userServices.sendUnfollow(id, loggedUser.token);
   };
 
   useEffect(() => {
