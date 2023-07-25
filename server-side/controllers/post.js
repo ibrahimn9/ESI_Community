@@ -123,6 +123,15 @@ postRouter.put("/comment/:postId", requireAuth, async (req, res) => {
   const comment = { user: req.auth.id, text };
   post.comments = post.comments.concat(comment);
   await post.save();
+
+  // commenting earns a point; so does receiving a comment from someone else
+  await reputation.award(req.auth.id, reputation.POINTS.comment);
+  if (post.user && post.user !== req.auth.id) {
+    await reputation.award(post.user, reputation.POINTS.comment, {
+      postId: post.id,
+      text: `${user.name} commented on your post "${post.title}"`,
+    });
+  }
   return res.status(200).json(comment);
 });
 

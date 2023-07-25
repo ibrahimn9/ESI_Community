@@ -42,6 +42,41 @@ describe("PUT /api/post/comment/:postId", () => {
   });
 });
 
+describe("comment points", () => {
+  test("the commenter and the author each earn a point", async () => {
+    const { user: author } = await createUser();
+    const { user: reader, auth } = await createUser();
+    const post = await createPost({ user: author.id });
+
+    await api
+      .put(`/api/post/comment/${post.id}`)
+      .set("Authorization", auth)
+      .send({ comment: "merci" })
+      .expect(200);
+
+    expect((await User.findById(reader.id)).points).toBe(1);
+    const savedAuthor = await User.findById(author.id);
+    expect(savedAuthor.points).toBe(1);
+    expect(savedAuthor.notifications[0].text).toBe(
+      `${reader.name} commented on your post "Analyse 1 TD"`
+    );
+  });
+
+  test("commenting on your own post earns one point and no notice", async () => {
+    const { user, auth } = await createUser();
+    const post = await createPost({ user: user.id });
+
+    await api
+      .put(`/api/post/comment/${post.id}`)
+      .set("Authorization", auth)
+      .send({ comment: "edit: solutions added" });
+
+    const saved = await User.findById(user.id);
+    expect(saved.points).toBe(1);
+    expect(saved.notifications).toHaveLength(0);
+  });
+});
+
 describe("comment validation", () => {
   test.each([
     ["an empty comment", ""],
