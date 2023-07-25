@@ -103,22 +103,24 @@ postRouter.put("/:id", async (req, res) => {
   return res.json(updatedPost);
 });
 
-postRouter.put("/comment/:postId", requireAuth, async (req, res) => {
-  const body = req.body;
-  const decodedToken = req.auth;
-  const { postId } = req.params;
+const COMMENT_MAX_LENGTH = 1000;
 
-  const user = await User.findById(decodedToken.id);
-  const post = await Post.findById(postId);
-  if (!(user && post)) {
-    return res.status(404);
+postRouter.put("/comment/:postId", requireAuth, async (req, res) => {
+  const text =
+    typeof req.body.comment === "string" ? req.body.comment.trim() : "";
+  if (!text || text.length > COMMENT_MAX_LENGTH) {
+    return res.status(400).json({
+      error: `a comment has 1 to ${COMMENT_MAX_LENGTH} characters`,
+    });
   }
 
-  const comment = {
-    user: decodedToken.id,
-    text: body.comment,
-  };
+  const user = await User.findById(req.auth.id);
+  const post = await Post.findById(req.params.postId);
+  if (!(user && post)) {
+    return res.status(404).json({ error: "post not found" });
+  }
 
+  const comment = { user: req.auth.id, text };
   post.comments = post.comments.concat(comment);
   await post.save();
   return res.status(200).json(comment);

@@ -42,6 +42,43 @@ describe("PUT /api/post/comment/:postId", () => {
   });
 });
 
+describe("comment validation", () => {
+  test.each([
+    ["an empty comment", ""],
+    ["blank text", "   "],
+    ["a comment that is not text", 42],
+    ["a comment over 1000 characters", "a".repeat(1001)],
+  ])("refuses %s", async (_, comment) => {
+    const { auth } = await createUser();
+    const post = await createPost();
+    await api
+      .put(`/api/post/comment/${post.id}`)
+      .set("Authorization", auth)
+      .send({ comment })
+      .expect(400);
+  });
+
+  test("trims the text it stores", async () => {
+    const { auth } = await createUser();
+    const post = await createPost();
+    const res = await api
+      .put(`/api/post/comment/${post.id}`)
+      .set("Authorization", auth)
+      .send({ comment: "  merci  " })
+      .expect(200);
+    expect(res.body.text).toBe("merci");
+  });
+
+  test("answers 404 for an unknown post", async () => {
+    const { auth } = await createUser();
+    await api
+      .put("/api/post/comment/64a1f0c2e4b0a1b2c3d4e5f6")
+      .set("Authorization", auth)
+      .send({ comment: "merci" })
+      .expect(404);
+  });
+});
+
 describe("votes", () => {
   test.each(["up", "down"])("%s needs a token", async (direction) => {
     const post = await createPost();
