@@ -135,6 +135,19 @@ postRouter.put("/comment/:postId", requireAuth, async (req, res) => {
   return res.status(200).json(comment);
 });
 
+postRouter.delete("/:id", requireAuth, async (req, res) => {
+  const post = await Post.findById(req.params.id);
+  if (!post) {
+    return res.status(404).json({ error: "post not found" });
+  }
+  if (post.user !== req.auth.id) {
+    return res.status(403).json({ error: "only the author can delete a post" });
+  }
+  await Post.findByIdAndDelete(post.id);
+  await User.updateOne({ _id: req.auth.id }, { $pull: { posts: post.id } });
+  return res.status(204).end();
+});
+
 const vote = (direction) => async (req, res) => {
   const post = await Post.findById(req.params.postId);
   if (!post) {

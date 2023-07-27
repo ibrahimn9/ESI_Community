@@ -213,3 +213,32 @@ test("a new post is not yet in the shared database", async () => {
   const post = await createPost();
   expect(post.inserted).toBe(false);
 });
+
+describe("DELETE /api/post/:id", () => {
+  test("lets the author delete the post", async () => {
+    const { user, auth } = await createUser();
+    const post = await createPost({ user: user.id });
+    user.posts = [post.id];
+    await user.save();
+
+    await api
+      .delete(`/api/post/${post.id}`)
+      .set("Authorization", auth)
+      .expect(204);
+
+    expect(await Post.findById(post.id)).toBeNull();
+    expect((await User.findById(user.id)).posts).toEqual([]);
+  });
+
+  test("refuses anyone else", async () => {
+    const { user: author } = await createUser();
+    const { auth } = await createUser();
+    const post = await createPost({ user: author.id });
+
+    await api
+      .delete(`/api/post/${post.id}`)
+      .set("Authorization", auth)
+      .expect(403);
+    expect(await Post.findById(post.id)).not.toBeNull();
+  });
+});
