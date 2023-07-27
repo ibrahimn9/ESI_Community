@@ -8,3 +8,6 @@ utils/uploads/*
 # Google service account keys: never commit them
 googlek*.json
 *-key.json
+
+# files kept by the local storage driver
+/uploads/

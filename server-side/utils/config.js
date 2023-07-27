@@ -1,4 +1,5 @@
 require("dotenv").config();
+const path = require("path");
 
 const PORT = Number(process.env.PORT || 3001);
 const SECRET = process.env.SECRET;
@@ -9,6 +10,13 @@ const MONGODB_URI =
   process.env.NODE_ENV === "test"
     ? process.env.TEST_MONGODB_URI
     : process.env.MONGODB_URI;
+// where uploaded files go: "drive" (Google Drive) or "local" (the API's disk)
+const STORAGE_DRIVER =
+  process.env.STORAGE_DRIVER ||
+  (process.env.DRIVE_UPLOAD_FOLDER_ID ? "drive" : "local");
+const UPLOAD_DIR = path.resolve(process.env.UPLOAD_DIR || "uploads");
+// public address of the API, used in links to local uploads
+const PUBLIC_API_URL = process.env.PUBLIC_API_URL || `http://localhost:${PORT}`;
 // Google service account key used to store uploaded files on Drive
 const DRIVE_KEY_FILE = process.env.DRIVE_KEY_FILE || "./googlekey.json";
 const DRIVE_UPLOAD_FOLDER_ID = process.env.DRIVE_UPLOAD_FOLDER_ID;
@@ -36,6 +44,9 @@ module.exports = {
   SECRET,
   TOKEN_TTL,
   PORT,
+  STORAGE_DRIVER,
+  UPLOAD_DIR,
+  PUBLIC_API_URL,
   DRIVE_KEY_FILE,
   DRIVE_UPLOAD_FOLDER_ID,
   DATABASE_DRIVE_KEY_FILE,
