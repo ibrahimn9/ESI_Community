@@ -146,17 +146,8 @@ const PostDetail = () => {
     setComments(comments.concat(newComment));
     setToggle(false);
     setComment("");
-    const { data } = await postService.addComment(post?.id, loggedUser.token, {
-      comment,
-    });
-    const { res } = await userServices.updateUser({
-      ...user,
-      points: user.points + 1,
-    });
-    const { response } = await userServices.updateUser({
-      ...currUser,
-      points: currUser.points + 1,
-    });
+    // the server awards the comment points and notifies the author
+    await postService.addComment(post?.id, loggedUser.token, { comment });
   };
 
   const handleReport = async () => {
