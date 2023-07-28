@@ -72,6 +72,7 @@ postRouter.post(
     const savedPost = await post.save();
 
     user.posts = user.posts.concat(savedPost.id);
+    user.points += reputation.POINTS.post;
     await user.save();
     return res.status(201).json(savedPost);
   }

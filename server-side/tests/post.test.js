@@ -235,6 +235,12 @@ describe("POST /api/post", () => {
     expect((await User.findById(user.id)).posts).toEqual([res.body.id]);
   });
 
+  test("gives the author 5 points", async () => {
+    const { user, auth } = await createUser();
+    await upload(auth).expect(201);
+    expect((await User.findById(user.id)).points).toBe(5);
+  });
+
   test("refuses tags that are not a JSON array", async () => {
     const { auth } = await createUser();
     await upload(auth, { tags: "emd,2022" }).expect(400);
