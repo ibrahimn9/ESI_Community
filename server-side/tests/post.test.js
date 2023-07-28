@@ -207,6 +207,47 @@ describe("POST /api/post", () => {
   test("needs a token", async () => {
     await api.post("/api/post").expect(401);
   });
+
+  const upload = (auth, fields = {}) =>
+    api
+      .post("/api/post")
+      .set("Authorization", auth)
+      .field("title", "Algèbre 1 EMD")
+      .field("description", "2022 exam with its solution")
+      .field("year", "1CPI")
+      .field("semester", "S1")
+      .field("module", "Algèbre 1")
+      .field("folder", "EMD")
+      .field("tags", fields.tags ?? JSON.stringify(["emd", "2022"]))
+      .attach("file", Buffer.from("%PDF-1.4 exam"), "emd.pdf");
+
+  test("stores the file and creates the post", async () => {
+    const { user, auth } = await createUser();
+
+    const res = await upload(auth).expect(201);
+
+    expect(res.body.title).toBe("Algèbre 1 EMD");
+    expect(res.body.user).toBe(user.id);
+    expect(res.body.tags).toEqual(["emd", "2022"]);
+    expect(res.body.path).toMatchObject({ year: "1CPI", folder: "EMD" });
+    expect(res.body.fileSize).toBe(13);
+    expect(res.body.url).toMatch(/\/uploads\/.+\.pdf$/);
+    expect((await User.findById(user.id)).posts).toEqual([res.body.id]);
+  });
+
+  test("refuses tags that are not a JSON array", async () => {
+    const { auth } = await createUser();
+    await upload(auth, { tags: "emd,2022" }).expect(400);
+  });
+
+  test("refuses a post without a file", async () => {
+    const { auth } = await createUser();
+    await api
+      .post("/api/post")
+      .set("Authorization", auth)
+      .field("title", "no file")
+      .expect(400);
+  });
 });
 
 test("a new post is not yet in the shared database", async () => {

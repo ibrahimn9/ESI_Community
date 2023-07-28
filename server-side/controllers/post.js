@@ -2,9 +2,8 @@ const { requireAuth } = require("../utils/middleware");
 
 const postRouter = require("express").Router();
 
-const googleDrive = require("../utils/googleDrive");
+const storage = require("../utils/storage");
 const multerService = require("../utils/multerService");
-const { google } = require("googleapis");
 
 const Post = require("../models/post");
 const { applyVote } = require("../utils/votes");
@@ -30,67 +29,51 @@ postRouter.get("/:id", (req, res, next) => {
     .catch((error) => next(error));
 });
 
+// tags arrive as a JSON array in the multipart form
+const parseTags = (raw) => {
+  try {
+    const tags = JSON.parse(raw || "[]");
+    return Array.isArray(tags) ? tags.map(String) : null;
+  } catch {
+    return null;
+  }
+};
+
 postRouter.post(
   "/",
   requireAuth,
   multerService.upload.single("file"),
   async (req, res) => {
-    const file = req.file;
-    const {
+    const { title, description, year, speciality, semester, module, folder } =
+      req.body;
+    if (!req.file) {
+      return res.status(400).json({ error: "no file received" });
+    }
+    const tags = parseTags(req.body.tags);
+    if (!tags) {
+      return res.status(400).json({ error: "tags must be a JSON array" });
+    }
+
+    const user = await User.findById(req.auth.id);
+    if (!user) {
+      return res.status(404).json({ error: "user not found" });
+    }
+    const { url } = await storage.save(req.file);
+
+    const post = new Post({
       title,
       description,
-      year,
-      speciality,
-      semester,
-      module,
-      folder,
-      fileSize,
-    } = req.body;
-    const tags = JSON.parse(req.body.tags);
+      tags,
+      user: user.id,
+      url,
+      path: { year, speciality, semester, module, folder },
+      fileSize: req.file.size,
+    });
+    const savedPost = await post.save();
 
-    try {
-      if (!file) {
-        return res.status(400).send("No file received.");
-      }
-      const decodedToken = req.auth;
-
-      const user = await User.findById(decodedToken.id);
-      const auth = googleDrive.authenticateGoogle();
-      const response = await googleDrive.uploadToGoogleDrive(file, auth);
-      multerService.deleteFile(file.path);
-      const fileId = response.id;
-      const driveService = google.drive({ version: "v3", auth });
-      const fileMetadata = await driveService.files.get({
-        fileId: fileId,
-        fields: "webViewLink",
-      });
-
-      const fileUrl = fileMetadata.data.webViewLink;
-      const post = new Post({
-        title,
-        description,
-        tags,
-        user: user._id.toString(),
-        url: fileUrl,
-        path: {
-          year,
-          speciality,
-          semester,
-          module,
-          folder,
-        },
-        fileSize,
-      });
-
-      const savedPost = await post.save();
-      let postId = savedPost._id.toString();
-      user.posts = user.posts.concat(postId);
-      await user.save();
-      return res.status(201).send(savedPost);
-    } catch (error) {
-      console.log(error);
-      return res.status(500).send("Server Error");
-    }
+    user.posts = user.posts.concat(savedPost.id);
+    await user.save();
+    return res.status(201).json(savedPost);
   }
 );
 
