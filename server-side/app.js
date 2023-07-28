@@ -36,6 +36,8 @@ mongoose
 
 app.use(cors());
 app.use(express.static("build"));
+// files kept by the local storage driver
+app.use("/uploads", express.static(config.UPLOAD_DIR));
 app.use(express.json());
 
 app.use("/api/user", userRouter);
