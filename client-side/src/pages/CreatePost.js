@@ -81,10 +81,6 @@ const CreatePost = () => {
     file.append("fileSize", fileSize);
     const { data } = await postService.createPost(file, token);
     if (data) setIsLoading(false);
-    const res = await userServices.updateUser({
-      ...user,
-      points: user.points + 5,
-    });
     const message = {
       subject: `${user?.name.toUpperCase()} posted a new document`,
       text: `<p>Hi</p>
