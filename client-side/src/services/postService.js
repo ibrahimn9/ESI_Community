@@ -19,10 +19,6 @@ const createPost = async (post, token) => {
   });
 };
 
-const updatePost = async (post) => {
-  return await axios.put(`${baseUrl}/${post.id}`, post);
-};
-
 const addComment = async (id, token, comment) => {
   return axios.put(`${baseUrl}/comment/${id}`, comment, {
     headers: {
@@ -47,17 +43,11 @@ const addDown = async (postId, token) => {
   });
 };
 
-const insertToDataBase = async (path) => {
-  return axios.post(`${baseUrl}/upload`, path);
-};
-
 export default {
   getAll,
   getOne,
-  updatePost,
   createPost,
   addComment,
   addUp,
   addDown,
-  insertToDataBase,
 };

@@ -31,10 +31,6 @@ const confirmEmail = async (bodyReq) => {
   return await axios.post(`${baseUrl}/confirm_code`, bodyReq);
 };
 
-const updateUser = async (user) => {
-  return await axios.put(`${baseUrl}/${user.id}`, user);
-};
-
 const createNewUser = async (user) => {
   return await axios.post(`${baseUrl}`, user);
 };
@@ -131,14 +127,6 @@ const deleteNotifications = async (token) => {
   });
 };
 
-const addNotification = async (notification, token, userID) => {
-  return axios.put(`${baseUrl}/add_notification/${userID}`, notification, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-};
-
 const verifyAccess = async (token) => {
   return await axios.post(`${baseUrl}/forget_password`, token);
 };
@@ -159,12 +147,10 @@ export default {
   sendMark,
   sendUnmark,
   sendMessage,
-  updateUser,
   updateProfile,
   updatePassword,
   deleteUser,
   deleteNotifications,
-  addNotification,
   changePassword,
   sendEmailForPassword,
   verifyAccess,
