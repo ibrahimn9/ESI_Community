@@ -154,20 +154,6 @@ userRouter.post("/change_password", async (req, res) => {
   return res.json(savedUser);
 });
 
-userRouter.put("/:id", (req, res, next) => {
-  const user = req.body;
-
-  User.findByIdAndUpdate(req.params.id, user, {
-    new: true,
-    runValidators: true,
-    context: "qurey",
-  })
-    .then((updatedUser) => {
-      res.json(updatedUser);
-    })
-    .catch((error) => next(error));
-});
-
 userRouter.post("/verify-email", async (req, res) => {
   const { email } = req.query;
   const { valid, exist } = await validator.verifyEmail(email);

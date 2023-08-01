@@ -80,3 +80,13 @@ describe("POST /api/user/verify-token", () => {
       .expect(401);
   });
 });
+
+test("there is no open route to overwrite a user", async () => {
+  const { user, auth } = await createUser();
+  await api
+    .put(`/api/user/${user.id}`)
+    .set("Authorization", auth)
+    .send({ points: 100000 })
+    .expect(404);
+  expect((await User.findById(user.id)).points).toBe(0);
+});
