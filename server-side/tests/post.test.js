@@ -289,3 +289,14 @@ describe("DELETE /api/post/:id", () => {
     expect(await Post.findById(post.id)).not.toBeNull();
   });
 });
+
+test("there is no open route to overwrite a post", async () => {
+  const { auth } = await createUser();
+  const post = await createPost();
+  await api
+    .put(`/api/post/${post.id}`)
+    .set("Authorization", auth)
+    .send({ likes: 1000 })
+    .expect(404);
+  expect((await Post.findById(post.id)).likes).toBe(0);
+});

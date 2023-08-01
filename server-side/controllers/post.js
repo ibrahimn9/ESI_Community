@@ -78,15 +78,6 @@ postRouter.post(
   }
 );
 
-postRouter.put("/:id", async (req, res) => {
-  const post = req.body;
-
-  const updatedPost = await Post.findByIdAndUpdate(req.params.id, post, {
-    new: true,
-  });
-  return res.json(updatedPost);
-});
-
 const COMMENT_MAX_LENGTH = 1000;
 
 postRouter.put("/comment/:postId", requireAuth, async (req, res) => {
