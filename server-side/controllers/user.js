@@ -321,17 +321,6 @@ userRouter.post("/deletenotifications", requireAuth, async (req, res) => {
   return res.json({ message: "deleted successfully" });
 });
 
-userRouter.put("/add_notification/:id", requireAuth, async (req, res) => {
-  const { id } = req.params;
-  const notification = req.body;
-
-  const user = await User.findById(id);
-
-  user.notifications = user.notifications.concat(notification);
-  await user.save();
-  return res.json({ message: "added successfully" });
-});
-
 let tokenorg;
 let emailReq;
 userRouter.post("/forgetedpassword", async (req, res) => {

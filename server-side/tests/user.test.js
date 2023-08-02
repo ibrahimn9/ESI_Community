@@ -90,3 +90,14 @@ test("there is no open route to overwrite a user", async () => {
     .expect(404);
   expect((await User.findById(user.id)).points).toBe(0);
 });
+
+test("users cannot write notifications for each other", async () => {
+  const { auth } = await createUser();
+  const { user: other } = await createUser();
+  await api
+    .put(`/api/user/add_notification/${other.id}`)
+    .set("Authorization", auth)
+    .send({ text: "fake" })
+    .expect(404);
+  expect((await User.findById(other.id)).notifications).toHaveLength(0);
+});
