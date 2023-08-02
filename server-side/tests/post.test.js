@@ -300,3 +300,10 @@ test("there is no open route to overwrite a post", async () => {
     .expect(404);
   expect((await Post.findById(post.id)).likes).toBe(0);
 });
+
+test("there is no open route to copy files into the database", async () => {
+  await api
+    .post("/api/post/upload")
+    .send({ fileUrl: "https://drive.google.com/file/d/x/view" })
+    .expect(404);
+});

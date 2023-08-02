@@ -10,7 +10,6 @@ const { applyVote } = require("../utils/votes");
 const reputation = require("../utils/reputation");
 const documentDatabase = require("../utils/documentDatabase");
 const User = require("../models/user");
-const upload = require("../utils/upload_file_to_folder");
 
 postRouter.get("/", async (req, res) => {
   const posts = await Post.find({});
@@ -155,27 +154,5 @@ const vote = (direction) => async (req, res) => {
 
 postRouter.put("/up/:postId", requireAuth, vote("up"));
 postRouter.put("/down/:postId", requireAuth, vote("down"));
-
-postRouter.post("/upload", async (req, res) => {
-  const classInput = req.body.classInput;
-  const fileUrl = req.body.fileUrl;
-  const semestere = req.body.semestere;
-  const type = req.body.type;
-  const module = req.body.module;
-  try {
-    const auth = upload.authenticateGoogle();
-    const folderId = await upload.find_folder_by_name(
-      classInput,
-      semestere,
-      module,
-      type,
-      auth
-    );
-    upload.uploadFileToDrive(fileUrl, folderId, auth);
-    res.send("roh");
-  } catch (error) {
-    res.send("matrohch");
-  }
-});
 
 module.exports = postRouter;
