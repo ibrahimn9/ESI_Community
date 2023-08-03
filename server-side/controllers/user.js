@@ -5,6 +5,7 @@ const jwt = require("jsonwebtoken");
 const config = require("../utils/config");
 const { requireAuth } = require("../utils/middleware");
 const reputation = require("../utils/reputation");
+const emailCodes = require("../utils/emailCodes");
 
 const googleDrive = require("../utils/googleDrive");
 const multerService = require("../utils/multerService");
@@ -183,20 +184,23 @@ userRouter.post("/verify-username", async (req, res) => {
   });
 });
 
-let confirmationCode;
 userRouter.post("/confirm_email", async (req, res) => {
   const { email } = req.body;
-  confirmationCode = await validator.confirmCode(email);
-  return res.status(200);
+  const { valid, exist } = await validator.verifyEmail(String(email || ""));
+  if (!valid || exist) {
+    return res.status(400).json({ error: "this address cannot sign up" });
+  }
+  await validator.confirmCode(email);
+  return res.status(200).json({ message: "code sent" });
 });
 
 userRouter.post("/confirm_code", async (req, res) => {
-  const { code } = req.body;
-  const codeNumber = parseInt(code);
-  const isValid = confirmationCode === codeNumber;
-  return res.json({
-    valid: isValid,
-  });
+  const { email, code } = req.body;
+  const valid = await emailCodes.verify(
+    String(email || ""),
+    String(code || "")
+  );
+  return res.json({ valid });
 });
 
 userRouter.post("/login", async (req, res) => {

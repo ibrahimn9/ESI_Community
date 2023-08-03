@@ -9,12 +9,12 @@ const EmailConfirmation = () => {
   const [code, setCode] = useState("");
   const [validCode, setValidCode] = useState(false);
   const navigate = useNavigate();
-  const newUser = useSelector((state) => state);
+  const newUser = useSelector((state) => state.user);
 
   const handleCodeChange = async (event) => {
     const code = event.target.value;
     if (code.length === 6) {
-      const { data } = await user.confirmEmail({ code });
+      const { data } = await user.confirmEmail({ email: newUser.email, code });
       setValidCode(data.valid);
       if (data.valid) {
         navigate("/auth/complete_submition");

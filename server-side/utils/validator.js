@@ -1,6 +1,7 @@
 const emailValidator = require("email-validator");
 const passwordValidator = require("password-validator");
 const mailer = require("./mailer");
+const emailCodes = require("./emailCodes");
 const config = require("./config");
 
 const User = require("../models/user");
@@ -15,7 +16,7 @@ const verifyEmail = async (email) => {
   const userEmail = await User.findOne({ email });
 
   const admin = await Admin.findOne({});
-  const isInBlackList = admin.blackList?.includes(email);
+  const isInBlackList = Boolean(admin?.blackList?.includes(email));
 
   const IsExist = userEmail ? true : false;
   return {
@@ -37,7 +38,7 @@ const verifyUsername = (username) => {
 };
 
 const confirmCode = async (email) => {
-  let confirmationCode = Math.floor(Math.random() * 900000) + 100000;
+  const confirmationCode = await emailCodes.issue(email);
   const username = email.substring(email.indexOf(".") + 1, email.indexOf("@"));
   await mailer.sendMail({
     to: email,
