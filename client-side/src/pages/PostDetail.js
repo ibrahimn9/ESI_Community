@@ -20,6 +20,7 @@ import { Comment } from "../components";
 import { userBadge } from "../constants/userBadge";
 import ReportedPost from "./ReportedPost";
 import { MdOutlineReportProblem } from "react-icons/md";
+import avatarUrl from "../utils/avatarUrl";
 
 const PostDetail = () => {
   const { id } = useParams();
@@ -264,11 +265,7 @@ const PostDetail = () => {
           <Stack direction="row" sx={{ alignItems: "center" }}>
             <Box sx={{ position: "relative" }}>
               <img
-                src={
-                  user?.pic
-                    ? `https://drive.google.com/uc?export=view&id=${user?.pic}`
-                    : images.defaultUserPic
-                }
+                src={avatarUrl(user?.pic)}
                 style={{
                   height: "50px",
                   width: "50px",
@@ -342,11 +339,7 @@ const PostDetail = () => {
                 sx={{ width: "100%", justifyContent: "center" }}
               >
                 <img
-                  src={
-                    currUser?.pic
-                      ? `https://drive.google.com/uc?export=view&id=${currUser?.pic}`
-                      : images.defaultUserPic
-                  }
+                  src={avatarUrl(currUser?.pic)}
                   style={{
                     height: "45px",
                     width: "45px",
@@ -402,11 +395,7 @@ const PostDetail = () => {
           <Stack direction="row" sx={{ alignItems: "center" }}>
             <Box sx={{ position: "relative" }}>
               <img
-                src={
-                  user?.pic
-                    ? `https://drive.google.com/uc?export=view&id=${user?.pic}`
-                    : images.defaultUserPic
-                }
+                src={avatarUrl(user?.pic)}
                 style={{
                   height: "50px",
                   width: "50px",

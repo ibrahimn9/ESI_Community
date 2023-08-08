@@ -17,6 +17,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { userBadge } from "../constants/userBadge";
 
 import { Post, PostById } from "../components";
+import avatarUrl from "../utils/avatarUrl";
 
 const UserProfile = () => {
   const [user, setUser] = useState();
@@ -97,11 +98,7 @@ const UserProfile = () => {
           }}
         >
           <img
-            src={
-              user?.pic
-                ? `https://drive.google.com/uc?export=view&id=${user?.pic}`
-                : images.defaultUserPic
-            }
+            src={avatarUrl(user?.pic)}
             className="profile-pic"
             style={{ border: `10px solid ${selectedColor}` }}
           />

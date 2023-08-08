@@ -4,6 +4,7 @@ import { images } from "../constants";
 import { Box, Stack } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { userBadge } from "../constants/userBadge";
+import avatarUrl from "../utils/avatarUrl";
 
 const Comment = ({ user, text }) => {
   const [userObj, setUserObj] = useState();
@@ -34,11 +35,7 @@ const Comment = ({ user, text }) => {
       <Box sx={{ position: "relative", left: "0" }}>
         <Box sx={{ position: "absolute" }}>
           <img
-            src={
-              userObj?.pic
-                ? `https://drive.google.com/uc?export=view&id=${userObj?.pic}`
-                : images.defaultUserPic
-            }
+            src={avatarUrl(userObj?.pic)}
             style={{
               height: "45px",
               width: "45px",

@@ -12,6 +12,7 @@ import { BiLoaderAlt } from "react-icons/bi";
 
 import { Footer } from "../containers/Home";
 import { useRef } from "react";
+import avatarUrl from "../utils/avatarUrl";
 
 const Settings = () => {
   const loggedUser = JSON.parse(window.localStorage.getItem("loggedUser"));
@@ -188,11 +189,7 @@ const Settings = () => {
             </span>
             <Box sx={{ display: "flex", alignItems: "center", mb: 4 }}>
               <img
-                src={
-                  user?.pic
-                    ? `https://drive.google.com/uc?export=view&id=${user?.pic}`
-                    : images.defaultUserPic
-                }
+                src={avatarUrl(user?.pic)}
                 style={{
                   height: "50px",
                   width: "50px",

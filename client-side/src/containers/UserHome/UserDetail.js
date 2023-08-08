@@ -5,6 +5,7 @@ import { Box, Stack } from "@mui/material";
 import { images } from "../../constants";
 import { rankEnum } from "../../constants/rankEnum";
 import { userBadge } from "../../constants/userBadge";
+import avatarUrl from "../../utils/avatarUrl";
 
 const UserDetail = ({ user, rank }) => {
   const { e, c } = rankEnum(rank);
@@ -42,11 +43,7 @@ const UserDetail = ({ user, rank }) => {
       </h4>
       <Box sx={{ position: "relative" }}>
         <img
-          src={
-            user?.pic
-              ? `https://drive.google.com/uc?export=view&id=${user?.pic}`
-              : images.defaultUserPic
-          }
+          src={avatarUrl(user?.pic)}
           style={{
             height: "50px",
             width: "50px",

@@ -13,6 +13,7 @@ import { userBadge } from "../constants/userBadge";
 
 import postService from "../services/postService";
 import userServices from "../services/userServices";
+import avatarUrl from "../utils/avatarUrl";
 
 const Post = ({ post, author }) => {
   const { title, user, tags, createdAt } = post;
@@ -112,11 +113,7 @@ const Post = ({ post, author }) => {
       <Stack direction="row" sx={{ alignItems: "center" }}>
         <Box sx={{ position: "relative" }}>
           <img
-            src={
-              author?.pic
-                ? `https://drive.google.com/uc?export=view&id=${author?.pic}`
-                : images.defaultUserPic
-            }
+            src={avatarUrl(author?.pic)}
             style={{
               height: "50px",
               width: "50px",

@@ -7,6 +7,7 @@ import { BsCaretDown, BsCaretUp } from "react-icons/bs";
 import { BsBookmark } from "react-icons/bs";
 import postService from "../services/postService";
 import userServices from "../services/userServices";
+import avatarUrl from "../utils/avatarUrl";
 
 const Post = ({ postId }) => {
   const [post, setPost] = useState();
@@ -94,11 +95,7 @@ const Post = ({ postId }) => {
     >
       <Stack direction="row" sx={{ alignItems: "center" }}>
         <img
-          src={
-            userObj?.pic
-              ? `https://drive.google.com/uc?export=view&id=${userObj?.pic}`
-              : images.defaultUserPic
-          }
+          src={avatarUrl(userObj?.pic)}
           style={{
             height: "50px",
             width: "50px",
