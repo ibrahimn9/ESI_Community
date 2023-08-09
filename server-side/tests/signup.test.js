@@ -94,3 +94,57 @@ describe("POST /api/user/confirm_code", () => {
     expect(res.body.valid).toBe(false);
   });
 });
+
+describe("POST /api/user", () => {
+  const signUp = (fields = {}) =>
+    api
+      .post("/api/user")
+      .field("name", fields.name ?? "nadia")
+      .field("email", fields.email ?? EMAIL)
+      .field("password", fields.password ?? "secret2023")
+      .field("class", fields.class ?? JSON.stringify({ class: 2 }));
+
+  const confirm = async (email = EMAIL) => {
+    const { code } = await requestCode(email);
+    await api.post("/api/user/confirm_code").send({ email, code });
+  };
+
+  test("creates the account once the address is confirmed", async () => {
+    await confirm();
+
+    const res = await signUp().expect(201);
+    expect(res.body.email).toBe(EMAIL);
+    expect(res.body.class).toEqual({ class: 2, specialty: "" });
+    expect(res.body.passwordHash).toBeUndefined();
+    expect(await EmailCode.findOne({ email: EMAIL })).toBeNull();
+
+    const login = await api
+      .post("/api/user/login")
+      .send({ email: EMAIL, password: "secret2023" })
+      .expect(200);
+    expect(login.body.token).toBeDefined();
+  });
+
+  test("refuses an address that was not confirmed", async () => {
+    await requestCode();
+    await signUp().expect(403);
+  });
+
+  test("keeps the picture through the storage driver", async () => {
+    await confirm();
+    const res = await signUp()
+      .attach("file", Buffer.from("png"), "me.png")
+      .expect(201);
+    expect(res.body.pic).toMatch(/\/uploads\/.+\.png$/);
+  });
+
+  test.each([
+    ["a weak password", { password: "short" }],
+    ["a short username", { name: "ab" }],
+    ["an unknown class", { class: JSON.stringify({ class: 9 }) }],
+    ["another domain", { email: "nadia@gmail.com" }],
+  ])("refuses %s", async (_, fields) => {
+    await confirm();
+    await signUp(fields).expect(400);
+  });
+});

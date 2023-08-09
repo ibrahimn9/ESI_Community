@@ -6,6 +6,7 @@ const config = require("../utils/config");
 const { requireAuth } = require("../utils/middleware");
 const reputation = require("../utils/reputation");
 const emailCodes = require("../utils/emailCodes");
+const storage = require("../utils/storage");
 
 const googleDrive = require("../utils/googleDrive");
 const multerService = require("../utils/multerService");
@@ -43,38 +44,54 @@ userRouter.delete("/:id", async (req, res) => {
   return res.status(204).end();
 });
 
-userRouter.post("/", multerService.upload.single("file"), async (req, res) => {
-  const body = req.body;
-  const file = req.file;
-
-  if (!body.name || !body.password || !body.email || !body.class) {
-    return res.status(400).json({ error: "name or email or pwd missing" });
+// class arrives as JSON in the multipart form: { class: 1..5, specialty }
+const parseClass = (raw) => {
+  try {
+    const value = JSON.parse(raw);
+    const year = Number(value?.class);
+    return Number.isInteger(year) && year >= 1 && year <= 5
+      ? { class: year, specialty: String(value.specialty || "") }
+      : null;
+  } catch {
+    return null;
   }
-  const auth = googleDrive.authenticateGoogle();
-  const response = await googleDrive.uploadToGoogleDrive(file, auth);
-  multerService.deleteFile(file.path);
-  const fileId = response.id;
-  const driveService = google.drive({ version: "v3", auth });
-  const fileMetadata = await driveService.files.get({
-    fileId: fileId,
-    fields: "webViewLink",
-  });
-  const fileUrl = fileMetadata.data.webViewLink;
-  const pic = fileUrl.match(/\/d\/(.+?)\/view/)[1];
+};
 
-  const saltRounds = 10;
-  const passwordHash = await bcrypt.hash(body.password, saltRounds);
+userRouter.post("/", multerService.upload.single("file"), async (req, res) => {
+  const { name, password, email } = req.body;
+  const studentClass = parseClass(req.body.class);
+  if (!name || !password || !email || !studentClass) {
+    return res
+      .status(400)
+      .json({ error: "name, email, password and class are required" });
+  }
 
+  const { valid, exist } = await validator.verifyEmail(email);
+  if (!valid || exist) {
+    return res.status(400).json({ error: "this address cannot sign up" });
+  }
+  if (!(await emailCodes.isVerified(email))) {
+    return res.status(403).json({ error: "confirm your e-mail address first" });
+  }
+  if (validator.verifyUsername(name).length > 0) {
+    return res.status(400).json({ error: "invalid username" });
+  }
+  if (validator.verifyPassword(password).length > 0) {
+    return res.status(400).json({ error: "password too weak" });
+  }
+
+  const pic = req.file ? (await storage.save(req.file)).imageUrl : undefined;
+  const passwordHash = await bcrypt.hash(password, 10);
   const user = new User({
-    name: body.name,
-    email: body.email,
+    name,
+    email,
     passwordHash,
-    class: JSON.parse(body.class),
+    class: studentClass,
     pic,
   });
-
   const savedUser = await user.save();
-  res.json(savedUser);
+  await emailCodes.consume(email);
+  return res.status(201).json(savedUser);
 });
 
 userRouter.post(
