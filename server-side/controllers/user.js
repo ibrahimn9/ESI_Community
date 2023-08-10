@@ -8,9 +8,7 @@ const reputation = require("../utils/reputation");
 const emailCodes = require("../utils/emailCodes");
 const storage = require("../utils/storage");
 
-const googleDrive = require("../utils/googleDrive");
 const multerService = require("../utils/multerService");
-const { google } = require("googleapis");
 
 const User = require("../models/user");
 const Post = require("../models/post");
@@ -99,36 +97,24 @@ userRouter.post(
   requireAuth,
   multerService.upload.single("file"),
   async (req, res) => {
-    const body = req.body;
-    const file = req.file;
-
-    const decodedToken = req.auth;
-
-    const user = await User.findById(decodedToken.id);
-
-    let pic;
-
-    if (file) {
-      const auth = googleDrive.authenticateGoogle();
-      const response = await googleDrive.uploadToGoogleDrive(file, auth);
-      multerService.deleteFile(file.path);
-      const fileId = response.id;
-      const driveService = google.drive({ version: "v3", auth });
-      const fileMetadata = await driveService.files.get({
-        fileId: fileId,
-        fields: "webViewLink",
-      });
-      const fileUrl = fileMetadata.data.webViewLink;
-      pic = fileUrl.match(/\/d\/(.+?)\/view/)[1];
+    const { name, brandColor, bio } = req.body;
+    const user = await User.findById(req.auth.id);
+    if (!user) {
+      return res.status(404).json({ error: "user not found" });
+    }
+    if (name && validator.verifyUsername(name).length > 0) {
+      return res.status(400).json({ error: "invalid username" });
     }
 
-    user.name = body.name || user.name;
-    user.pic = pic || user.pic;
-    user.brandColor = body.brandColor || user.brandColor;
-    user.bio = body.bio || user.bio;
+    if (req.file) {
+      user.pic = (await storage.save(req.file)).imageUrl;
+    }
+    user.name = name || user.name;
+    user.brandColor = brandColor || user.brandColor;
+    user.bio = bio || user.bio;
 
     const savedUser = await user.save();
-    res.json(savedUser);
+    return res.json(savedUser);
   }
 );
 
