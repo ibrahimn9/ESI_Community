@@ -15,6 +15,9 @@ const userSchema = new mongoose.Schema({
   bio: String,
   brandColor: String,
   notifications: [{ postId: String, text: String }],
+  // password reset: hash of the single-use token and its expiry
+  resetTokenHash: String,
+  resetTokenExpires: Date,
 });
 
 userSchema.set("toJSON", {
@@ -23,6 +26,8 @@ userSchema.set("toJSON", {
     delete returnedObject._id;
     delete returnedObject.__v;
     delete returnedObject.passwordHash;
+    delete returnedObject.resetTokenHash;
+    delete returnedObject.resetTokenExpires;
   },
 });
 

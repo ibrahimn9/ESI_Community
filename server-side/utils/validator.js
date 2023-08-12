@@ -7,8 +7,6 @@ const config = require("./config");
 const User = require("../models/user");
 const Admin = require("../models/admin");
 
-const uuid = require("uuid");
-
 const verifyEmail = async (email) => {
   const isValid = emailValidator.validate(email);
   const domain = email.split("@")[1];
@@ -64,8 +62,7 @@ const sendMessage = (message, emails) => {
   });
 };
 
-const forgetPassword = async (email) => {
-  const token = uuid.v4();
+const forgetPassword = async (email, token) => {
   await mailer.sendMail({
     to: email,
     subject: "Change password for ESI-Community ",
@@ -75,7 +72,6 @@ const forgetPassword = async (email) => {
               link below to reset your password </p>
               <a href="${config.CLIENT_URL}/forget_password/${token}">Reset Password</a>`,
   });
-  return token;
 };
 
 module.exports = {

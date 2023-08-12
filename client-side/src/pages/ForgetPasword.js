@@ -27,7 +27,7 @@ const ForgetPasword = () => {
   const handlePasswordUpdate = async () => {
     setError("");
     const bodyReq = {
-      email,
+      token,
       password,
     };
     const res = await userServices.changePassword(bodyReq);

@@ -1,5 +1,6 @@
 const userRouter = require("express").Router();
 const bcrypt = require("bcrypt");
+const crypto = require("crypto");
 const validator = require("../utils/validator");
 const jwt = require("jsonwebtoken");
 const config = require("../utils/config");
@@ -142,20 +143,6 @@ userRouter.post("/update_password", requireAuth, async (req, res) => {
 
   const savedUser = await user.save();
   res.json(savedUser);
-});
-
-userRouter.post("/change_password", async (req, res) => {
-  const body = req.body;
-
-  const user = await User.findOne({ email: emailReq });
-
-  const saltRounds = 10;
-  const passwordHash = await bcrypt.hash(body.password, saltRounds);
-
-  user.passwordHash = passwordHash;
-
-  const savedUser = await user.save();
-  return res.json(savedUser);
 });
 
 userRouter.post("/verify-email", async (req, res) => {
@@ -328,25 +315,51 @@ userRouter.post("/deletenotifications", requireAuth, async (req, res) => {
   return res.json({ message: "deleted successfully" });
 });
 
-let tokenorg;
-let emailReq;
+const RESET_TTL_MS = 60 * 60 * 1000;
+const hashToken = (token) =>
+  crypto.createHash("sha256").update(String(token)).digest("hex");
+
+// The user holding this unexpired reset token, or null.
+const userForResetToken = (token) =>
+  User.findOne({
+    resetTokenHash: hashToken(token),
+    resetTokenExpires: { $gt: new Date() },
+  });
+
+// Always answers the same way, so the route does not reveal who has an account.
 userRouter.post("/forgetedpassword", async (req, res) => {
-  const { email } = req.body;
-  emailReq = email;
-  console.log(emailReq);
-  tokenorg = await validator.forgetPassword(email);
-  return res.json({ tokenorg });
+  const user = await User.findOne({ email: String(req.body.email || "") });
+  if (user) {
+    const token = crypto.randomBytes(32).toString("hex");
+    user.resetTokenHash = hashToken(token);
+    user.resetTokenExpires = new Date(Date.now() + RESET_TTL_MS);
+    await user.save();
+    await validator.forgetPassword(user.email, token);
+  }
+  return res.json({
+    message: "if the address has an account, a link was sent",
+  });
 });
 
 userRouter.post("/forget_password", async (req, res) => {
-  const { token } = req.body;
+  const user = await userForResetToken(req.body.token);
+  return res.json({ refused: !user });
+});
 
-  if (token !== tokenorg) {
-    return res.json({ refused: true });
-  } else {
-    tokenorg = null;
-    return res.json({ refused: false });
+userRouter.post("/change_password", async (req, res) => {
+  const { token, password } = req.body;
+  const user = await userForResetToken(token);
+  if (!user) {
+    return res.status(400).json({ error: "this link is invalid or expired" });
   }
+  if (validator.verifyPassword(String(password || "")).length > 0) {
+    return res.status(400).json({ error: "password too weak" });
+  }
+  user.passwordHash = await bcrypt.hash(password, 10);
+  user.resetTokenHash = undefined;
+  user.resetTokenExpires = undefined;
+  await user.save();
+  return res.json({ message: "password changed" });
 });
 
 module.exports = userRouter;
