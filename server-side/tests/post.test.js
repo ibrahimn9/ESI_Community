@@ -2,6 +2,7 @@ const supertest = require("supertest");
 const app = require("../app");
 const Post = require("../models/post");
 const User = require("../models/user");
+const mailer = require("../utils/mailer");
 const { useTestDatabase } = require("./db");
 const { createUser } = require("./helpers");
 
@@ -212,7 +213,7 @@ describe("POST /api/post", () => {
     api
       .post("/api/post")
       .set("Authorization", auth)
-      .field("title", "Algèbre 1 EMD")
+      .field("title", fields.title ?? "Algèbre 1 EMD")
       .field("description", "2022 exam with its solution")
       .field("year", "1CPI")
       .field("semester", "S1")
@@ -233,6 +234,22 @@ describe("POST /api/post", () => {
     expect(res.body.fileSize).toBe(13);
     expect(res.body.url).toMatch(/\/uploads\/.+\.pdf$/);
     expect((await User.findById(user.id)).posts).toEqual([res.body.id]);
+  });
+
+  test("e-mails the author's followers, with the title escaped", async () => {
+    const { user, auth } = await createUser();
+    const { user: follower } = await createUser({ folowing: [] });
+    follower.folowing = [user.id];
+    await follower.save();
+    await createUser();
+    const send = jest.spyOn(mailer, "sendMail").mockResolvedValue(null);
+
+    await upload(auth, { title: "<b>EMD</b>" }).expect(201);
+
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send.mock.calls[0][0].to).toBe(follower.email);
+    expect(send.mock.calls[0][0].html).toContain("&lt;b&gt;EMD&lt;/b&gt;");
+    send.mockRestore();
   });
 
   test("gives the author 5 points", async () => {

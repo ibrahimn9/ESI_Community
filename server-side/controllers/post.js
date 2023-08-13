@@ -3,6 +3,7 @@ const { requireAuth } = require("../utils/middleware");
 const postRouter = require("express").Router();
 
 const storage = require("../utils/storage");
+const validator = require("../utils/validator");
 const multerService = require("../utils/multerService");
 
 const Post = require("../models/post");
@@ -73,6 +74,7 @@ postRouter.post(
     user.posts = user.posts.concat(savedPost.id);
     user.points += reputation.POINTS.post;
     await user.save();
+    await validator.notifyFollowers(user, savedPost);
     return res.status(201).json(savedPost);
   }
 );

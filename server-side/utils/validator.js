@@ -3,6 +3,7 @@ const passwordValidator = require("password-validator");
 const mailer = require("./mailer");
 const emailCodes = require("./emailCodes");
 const config = require("./config");
+const escapeHtml = require("./escapeHtml");
 
 const User = require("../models/user");
 const Admin = require("../models/admin");
@@ -74,7 +75,27 @@ const forgetPassword = async (email, token) => {
   });
 };
 
+// Tells the followers of an author about a new document.
+const notifyFollowers = async (author, post) => {
+  const followers = await User.find({ folowing: author.id }, "email");
+  const name = escapeHtml(author.name.toUpperCase());
+  const title = escapeHtml(post.title);
+  await Promise.all(
+    followers.map((follower) =>
+      mailer.sendMail({
+        to: follower.email,
+        subject: `${author.name.toUpperCase()} posted a new document`,
+        html: `<p>Hi</p>
+            <p>${name}, who you follow on ESI Community, has posted a new document titled <b>"${title}"</b>.</p>
+            <p><a href="${config.CLIENT_URL}/post_detail/${post.id}">Open it</a> and leave a comment if you have any feedback.</p>
+            <p>ESI Community</p>`,
+      })
+    )
+  );
+};
+
 module.exports = {
+  notifyFollowers,
   verifyEmail,
   verifyPassword,
   verifyUsername,
