@@ -23,7 +23,6 @@ const CreatePost = () => {
   const [file, setFile] = useState();
   const [fileSize, setFileSize] = useState();
   const [user, setUser] = useState();
-  const [emails, setEmails] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const loggedUser = JSON.parse(window.localStorage.getItem("loggedUser"));
   const navigate = useNavigate();
@@ -42,9 +41,6 @@ const CreatePost = () => {
       years.pop();
     }
     setUser(user);
-    const folowers = data?.filter((u) => user.folowers.includes(u.id));
-    const emails = folowers?.map((u) => u.email);
-    setEmails(emails);
   };
 
   const handleTagsChange = (e) => {
@@ -81,17 +77,7 @@ const CreatePost = () => {
     file.append("fileSize", fileSize);
     const { data } = await postService.createPost(file, token);
     if (data) setIsLoading(false);
-    const message = {
-      subject: `${user?.name.toUpperCase()} posted a new document`,
-      text: `<p>Hi</p>
-            <p>Just wanted to let you know that ${user?.name.toUpperCase()}, who you follow on our platform,
-            has posted a new document titled <b>"${title}"</b>.
-            ,feel free to leave a comment if you have any feedback.</p>
-            <p>Thanks for being a part of our community. Let us know if you have any questions.</p>
-            <p>Best regards,</p>
-            <p>ESI Community</p>`,
-    };
-    const response = await userServices.sendMessage(message, emails);
+    // the server e-mails the author's followers
 
     navigate(`/post_detail/${data.id}`);
   };
