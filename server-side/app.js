@@ -18,6 +18,7 @@ if (process.env.NODE_ENV !== "test") {
 const userRouter = require("./controllers/user");
 const postRouter = require("./controllers/post");
 const adminRouter = require("./controllers/admin");
+const contactRouter = require("./controllers/contact");
 
 // the connection string is not logged: it can hold a password
 logger.info("connecting to the database");
@@ -43,6 +44,7 @@ app.use(express.json());
 app.use("/api/user", userRouter);
 app.use("/api/post", postRouter);
 app.use("/api/admin", adminRouter);
+app.use("/api/contact", contactRouter);
 
 app.use(middleware.unknownEndpoint);
 app.use(middleware.errorHandler);

@@ -39,6 +39,10 @@ const REQUIRED = ["MONGODB_URI", "SECRET"];
 // Names of the required settings that are missing.
 const missingSettings = (values) => REQUIRED.filter((key) => !values[key]);
 
+// address that receives the contact form
+const CONTACT_EMAIL =
+  process.env.CONTACT_EMAIL || "contact@esi-community.local";
+
 module.exports = {
   MONGODB_URI,
   SECRET,
@@ -55,6 +59,7 @@ module.exports = {
   SMTP_USER,
   SMTP_PASSWORD,
   MAIL_FROM,
+  CONTACT_EMAIL,
   CLIENT_URL,
   POPULAR_THRESHOLD,
   missingSettings,
