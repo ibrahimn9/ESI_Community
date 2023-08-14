@@ -1,6 +1,6 @@
 import { Stack, Box } from "@mui/material";
 import { contactBg } from "../../constants/svg";
-import userServices from "../../services/userServices";
+import contactService from "../../services/contactService";
 import { useState } from "react";
 
 const Header = () => {
@@ -8,15 +8,7 @@ const Header = () => {
   const [message, setMessage] = useState("");
 
   const handleSubmit = async () => {
-    const emailText = {
-      subject: `User send you a message`,
-      text: `<p>this message was sended by <a>${email}</a></p>
-             <p>${message}</p>
-      `,
-    };
-    const response = await userServices.sendMessage(emailText, [
-      "esicommunity23@gmail.com",
-    ]);
+    await contactService.send({ email, message });
   };
 
   return (
