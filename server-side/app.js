@@ -4,6 +4,7 @@ const express = require("express");
 require("express-async-errors");
 const app = express();
 const cors = require("cors");
+const helmet = require("helmet");
 
 const logger = require("./utils/logger");
 const middleware = require("./utils/middleware");
@@ -35,6 +36,8 @@ mongoose
     logger.error("error connecting to the database:", error.message);
   });
 
+// security headers; uploads are shown by the web app on another origin
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 app.use(cors());
 app.use(express.static("build"));
 // files kept by the local storage driver
