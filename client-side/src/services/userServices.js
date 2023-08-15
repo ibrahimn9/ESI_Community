@@ -79,14 +79,6 @@ const sendUnmark = async (id, token) => {
   });
 };
 
-const sendMessage = async (message, emails) => {
-  const { data } = await axios.post(`${baseUrl}/send-message`, {
-    message,
-    emails,
-  });
-  return data;
-};
-
 const updateProfile = async (user, token) => {
   return axios.post(`${baseUrl}/update_profile`, user, {
     headers: {
@@ -146,7 +138,6 @@ export default {
   sendUnfollow,
   sendMark,
   sendUnmark,
-  sendMessage,
   updateProfile,
   updatePassword,
   deleteUser,

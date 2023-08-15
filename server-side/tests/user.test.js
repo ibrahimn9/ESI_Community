@@ -101,3 +101,10 @@ test("users cannot write notifications for each other", async () => {
     .expect(404);
   expect((await User.findById(other.id)).notifications).toHaveLength(0);
 });
+
+test("there is no open route to send e-mails", async () => {
+  await api
+    .post("/api/user/send-message")
+    .send({ message: { subject: "s", text: "t" }, emails: ["a@b.c"] })
+    .expect(404);
+});

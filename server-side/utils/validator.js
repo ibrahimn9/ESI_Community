@@ -53,16 +53,6 @@ const confirmCode = async (email) => {
   return confirmationCode;
 };
 
-const sendMessage = (message, emails) => {
-  emails.forEach((email) => {
-    mailer.sendMail({
-      to: email,
-      subject: message.subject,
-      html: message.text,
-    });
-  });
-};
-
 const forgetPassword = async (email, token) => {
   await mailer.sendMail({
     to: email,
@@ -100,6 +90,5 @@ module.exports = {
   verifyPassword,
   verifyUsername,
   confirmCode,
-  sendMessage,
   forgetPassword,
 };

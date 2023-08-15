@@ -299,12 +299,6 @@ userRouter.put("/unmark/:postId", requireAuth, async (req, res) => {
   return res.status(200).json({ message: "unmarked post successfully" });
 });
 
-userRouter.post("/send-message", (req, res) => {
-  const { message, emails } = req.body;
-  validator.sendMessage(message, emails);
-  res.status(200).json({ message: "message sent successfully" });
-});
-
 userRouter.post("/deletenotifications", requireAuth, async (req, res) => {
   const decodedToken = req.auth;
 
