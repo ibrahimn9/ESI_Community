@@ -5,6 +5,7 @@ const adminRouter = require("express").Router();
 
 const config = require("../utils/config");
 const { requireAuth, requireAdmin } = require("../utils/middleware");
+const { authLimiter } = require("../utils/rateLimit");
 
 const Admin = require("../models/admin");
 const Post = require("../models/post");
@@ -15,7 +16,7 @@ adminRouter.get("/", requireAdmin, async (req, res) => {
   return res.json(admin);
 });
 
-adminRouter.post("/loginAdmin", async (req, res) => {
+adminRouter.post("/loginAdmin", authLimiter, async (req, res) => {
   const { email, password } = req.body;
   const admin = await Admin.findOne({ email });
   const passwordCorrect =

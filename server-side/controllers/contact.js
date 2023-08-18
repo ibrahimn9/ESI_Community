@@ -3,11 +3,12 @@ const emailValidator = require("email-validator");
 const config = require("../utils/config");
 const mailer = require("../utils/mailer");
 const escapeHtml = require("../utils/escapeHtml");
+const { authLimiter } = require("../utils/rateLimit");
 
 const MESSAGE_MAX_LENGTH = 2000;
 
 // The contact form only ever writes to the project's own address.
-contactRouter.post("/", async (req, res) => {
+contactRouter.post("/", authLimiter, async (req, res) => {
   const email = String(req.body.email || "").trim();
   const message = String(req.body.message || "").trim();
   if (!emailValidator.validate(email)) {

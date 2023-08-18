@@ -5,6 +5,7 @@ const validator = require("../utils/validator");
 const jwt = require("jsonwebtoken");
 const config = require("../utils/config");
 const { requireAuth } = require("../utils/middleware");
+const { authLimiter } = require("../utils/rateLimit");
 const reputation = require("../utils/reputation");
 const emailCodes = require("../utils/emailCodes");
 const storage = require("../utils/storage");
@@ -174,7 +175,7 @@ userRouter.post("/verify-username", async (req, res) => {
   });
 });
 
-userRouter.post("/confirm_email", async (req, res) => {
+userRouter.post("/confirm_email", authLimiter, async (req, res) => {
   const { email } = req.body;
   const { valid, exist } = await validator.verifyEmail(String(email || ""));
   if (!valid || exist) {
@@ -184,7 +185,7 @@ userRouter.post("/confirm_email", async (req, res) => {
   return res.status(200).json({ message: "code sent" });
 });
 
-userRouter.post("/confirm_code", async (req, res) => {
+userRouter.post("/confirm_code", authLimiter, async (req, res) => {
   const { email, code } = req.body;
   const valid = await emailCodes.verify(
     String(email || ""),
@@ -193,7 +194,7 @@ userRouter.post("/confirm_code", async (req, res) => {
   return res.json({ valid });
 });
 
-userRouter.post("/login", async (req, res) => {
+userRouter.post("/login", authLimiter, async (req, res) => {
   const { email, password } = req.body;
   const user = await User.findOne({ email });
   const passwordCorrect =
@@ -321,7 +322,7 @@ const userForResetToken = (token) =>
   });
 
 // Always answers the same way, so the route does not reveal who has an account.
-userRouter.post("/forgetedpassword", async (req, res) => {
+userRouter.post("/forgetedpassword", authLimiter, async (req, res) => {
   const user = await User.findOne({ email: String(req.body.email || "") });
   if (user) {
     const token = crypto.randomBytes(32).toString("hex");
@@ -335,12 +336,12 @@ userRouter.post("/forgetedpassword", async (req, res) => {
   });
 });
 
-userRouter.post("/forget_password", async (req, res) => {
+userRouter.post("/forget_password", authLimiter, async (req, res) => {
   const user = await userForResetToken(req.body.token);
   return res.json({ refused: !user });
 });
 
-userRouter.post("/change_password", async (req, res) => {
+userRouter.post("/change_password", authLimiter, async (req, res) => {
   const { token, password } = req.body;
   const user = await userForResetToken(token);
   if (!user) {

@@ -10,3 +10,5 @@ process.env.UPLOAD_DIR = require("path").join(
   require("os").tmpdir(),
   "esi-community-test-uploads"
 );
+// the rate limit is tested on its own
+process.env.AUTH_RATE_LIMIT = "10000";

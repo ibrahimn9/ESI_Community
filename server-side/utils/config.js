@@ -43,6 +43,9 @@ const missingSettings = (values) => REQUIRED.filter((key) => !values[key]);
 const CONTACT_EMAIL =
   process.env.CONTACT_EMAIL || "contact@esi-community.local";
 
+// requests per 15 minutes and address on the sign-in, code and reset routes
+const AUTH_RATE_LIMIT = Number(process.env.AUTH_RATE_LIMIT || 20);
+
 module.exports = {
   MONGODB_URI,
   SECRET,
@@ -60,6 +63,7 @@ module.exports = {
   SMTP_PASSWORD,
   MAIL_FROM,
   CONTACT_EMAIL,
+  AUTH_RATE_LIMIT,
   CLIENT_URL,
   POPULAR_THRESHOLD,
   missingSettings,
