@@ -38,7 +38,8 @@ mongoose
 
 // security headers; uploads are shown by the web app on another origin
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
-app.use(cors());
+// only the web app may call the API from a browser
+app.use(cors({ origin: config.CLIENT_URL }));
 app.use(express.static("build"));
 // files kept by the local storage driver
 app.use("/uploads", express.static(config.UPLOAD_DIR));

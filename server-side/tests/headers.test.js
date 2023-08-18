@@ -11,3 +11,10 @@ test("responses carry security headers", async () => {
   expect(res.headers["x-powered-by"]).toBeUndefined();
   expect(res.headers["cross-origin-resource-policy"]).toBe("cross-origin");
 });
+
+test("CORS allows the web app origin only", async () => {
+  const res = await api.get("/api/post").set("Origin", "http://localhost:3000");
+  expect(res.headers["access-control-allow-origin"]).toBe(
+    "http://localhost:3000"
+  );
+});
