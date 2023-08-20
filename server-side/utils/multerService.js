@@ -1,30 +1,29 @@
+const os = require("os");
 const multer = require("multer");
-const fs = require("fs");
 
+// Documents are shared as PDF files or pictures.
+const ACCEPTED_TYPES = [
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+];
+
+const fileFilter = (req, file, callback) => {
+  if (ACCEPTED_TYPES.includes(file.mimetype)) {
+    return callback(null, true);
+  }
+  const error = new Error("only PDF and image files are accepted");
+  error.name = "MulterError";
+  return callback(error);
+};
+
+// Files wait in the system temp folder until the storage driver keeps them.
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: function (req, file, callback) {
-      callback(null, `${__dirname}/uploads`);
-    },
-    filename: function (req, file, callback) {
-      callback(
-        null,
-        file.fieldname + "_" + Date.now() + "_" + file.originalname
-      );
-    },
-  }),
-  limits: {
-    fileSize: 10 * 1024 * 1024,
-  },
+  dest: os.tmpdir(),
+  fileFilter,
+  limits: { fileSize: 10 * 1024 * 1024 },
 });
 
-const deleteFile = (filePath) => {
-  fs.unlink(filePath, () => {
-    console.log("file deleted");
-  });
-};
-
-module.exports = {
-  upload,
-  deleteFile,
-};
+module.exports = { upload, ACCEPTED_TYPES };

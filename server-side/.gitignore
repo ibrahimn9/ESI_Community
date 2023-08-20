@@ -1,9 +1,6 @@
 .env
 node_modules
 
-# files received by the upload middleware
-utils/uploads/*
-!utils/uploads/.gitkeep
 
 # Google service account keys: never commit them
 googlek*.json

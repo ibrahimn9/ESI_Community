@@ -258,6 +258,20 @@ describe("POST /api/post", () => {
     expect((await User.findById(user.id)).points).toBe(5);
   });
 
+  test("refuses files that are not PDF or images", async () => {
+    const { auth } = await createUser();
+    const res = await api
+      .post("/api/post")
+      .set("Authorization", auth)
+      .field("title", "script")
+      .attach("file", Buffer.from("echo hi"), {
+        filename: "run.sh",
+        contentType: "application/x-sh",
+      })
+      .expect(400);
+    expect(res.body.error).toBe("only PDF and image files are accepted");
+  });
+
   test("refuses tags that are not a JSON array", async () => {
     const { auth } = await createUser();
     await upload(auth, { tags: "emd,2022" }).expect(400);
