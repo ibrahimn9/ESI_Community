@@ -2,6 +2,10 @@ const axios = require("axios");
 const { google } = require("googleapis");
 const config = require("./config");
 
+// Escapes a value placed between quotes in a Drive search query.
+const driveQueryValue = (value) =>
+  String(value).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
 const authenticateGoogle = () => {
   const auth = new google.auth.GoogleAuth({
     keyFile: config.DATABASE_DRIVE_KEY_FILE,
@@ -53,7 +57,9 @@ async function find_folder_by_name(Class, Semester, Module, Type, auth) {
   const drive = google.drive({ version: "v3", auth });
 
   // Search for the Class folder and get its ID
-  const classQuery = `mimeType='application/vnd.google-apps.folder' and name='${Class}'`;
+  const classQuery = `mimeType='application/vnd.google-apps.folder' and name='${driveQueryValue(
+    Class
+  )}'`;
   const classResponse = await drive.files.list({
     q: classQuery,
     fields: "files(id)",
@@ -69,7 +75,9 @@ async function find_folder_by_name(Class, Semester, Module, Type, auth) {
   console.log(classId);
 
   // Search for the Semester folder within the Class folder and get its ID
-  const semesterQuery = `mimeType='application/vnd.google-apps.folder' and name='${Semester}' and '${classId}' in parents`;
+  const semesterQuery = `mimeType='application/vnd.google-apps.folder' and name='${driveQueryValue(
+    Semester
+  )}' and '${classId}' in parents`;
   const semesterResponse = await drive.files.list({
     q: semesterQuery,
     fields: "files(id)",
@@ -85,7 +93,9 @@ async function find_folder_by_name(Class, Semester, Module, Type, auth) {
   console.log(semesterId);
 
   // Search for the Module folder within the Semester folder and get its ID
-  const moduleQuery = `mimeType='application/vnd.google-apps.folder' and name='${Module}' and '${semesterId}' in parents`;
+  const moduleQuery = `mimeType='application/vnd.google-apps.folder' and name='${driveQueryValue(
+    Module
+  )}' and '${semesterId}' in parents`;
   const moduleResponse = await drive.files.list({
     q: moduleQuery,
     fields: "files(id)",
@@ -100,7 +110,9 @@ async function find_folder_by_name(Class, Semester, Module, Type, auth) {
   const moduleId = moduleResponse.data.files[0].id;
 
   // Search for the Type folder within the Module folder and get its ID
-  const typeQuery = `mimeType='application/vnd.google-apps.folder' and name='${Type}' and '${moduleId}' in parents`;
+  const typeQuery = `mimeType='application/vnd.google-apps.folder' and name='${driveQueryValue(
+    Type
+  )}' and '${moduleId}' in parents`;
   const typeResponse = await drive.files.list({
     q: typeQuery,
     fields: "files(id)",
@@ -119,6 +131,7 @@ async function find_folder_by_name(Class, Semester, Module, Type, auth) {
 }
 
 module.exports = {
+  driveQueryValue,
   uploadFileToDrive,
   find_folder_by_name,
   authenticateGoogle,
