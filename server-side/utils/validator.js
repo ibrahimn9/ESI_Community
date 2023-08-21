@@ -42,7 +42,7 @@ const confirmCode = async (email) => {
   await mailer.sendMail({
     to: email,
     subject: "Email Confirmation for ESI Community",
-    html: `<p>Dear ${username.toUpperCase()}</p>
+    html: `<p>Dear ${escapeHtml(username.toUpperCase())}</p>
            <p>Thank you for signing up for ESI COMMUNITY Before you can start using our service, we need to confirm your email address. </p>
            <p>Please enter the following confirmation code in the appropriate field on our ESI COMMUNIY</p>
            <h3>${confirmationCode}</h3>
