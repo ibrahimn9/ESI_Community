@@ -22,3 +22,23 @@ test("an error thrown in an async route reaches the error handler", async () => 
     .expect(401);
   expect(res.body).toEqual({ error: "invalid token" });
 });
+
+describe("malformed ids answer 400 on every kind of route", () => {
+  const { createUser } = require("./helpers");
+
+  test.each([
+    ["get", "/api/post/123"],
+    ["put", "/api/post/up/123"],
+    ["put", "/api/post/comment/123"],
+    ["delete", "/api/post/123"],
+    ["put", "/api/user/follow/123"],
+    ["put", "/api/user/mark/123"],
+  ])("%s %s", async (method, url) => {
+    const { auth } = await createUser();
+    const res = await api[method](url)
+      .set("Authorization", auth)
+      .send({ comment: "hi" })
+      .expect(400);
+    expect(res.body).toEqual({ error: "malformatted id" });
+  });
+});
