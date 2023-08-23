@@ -32,8 +32,11 @@ userRouter.get("/:id", (req, res, next) => {
     .catch((error) => next(error));
 });
 
-userRouter.delete("/:id", async (req, res) => {
+userRouter.delete("/:id", requireAuth, async (req, res) => {
   const { id } = req.params;
+  if (id !== req.auth.id && req.auth.role !== "admin") {
+    return res.status(403).json({ error: "you can only delete your account" });
+  }
   const user = await User.findById(id);
   if (!user) {
     return res.status(404).json({ error: "user not found" });

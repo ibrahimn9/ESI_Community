@@ -104,7 +104,7 @@ const sendEmailForPassword = async (email) => {
 };
 
 const deleteUser = async (token, id) => {
-  return axios.delete(`${baseUrl}/${id}`, null, {
+  return axios.delete(`${baseUrl}/${id}`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },

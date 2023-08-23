@@ -108,3 +108,34 @@ test("there is no open route to send e-mails", async () => {
     .send({ message: { subject: "s", text: "t" }, emails: ["a@b.c"] })
     .expect(404);
 });
+
+describe("DELETE /api/user/:id", () => {
+  test("deletes your own account and its posts", async () => {
+    const Post = require("../models/post");
+    const { user, auth } = await createUser();
+    await Post.create({ title: "TD", user: user.id });
+
+    await api
+      .delete(`/api/user/${user.id}`)
+      .set("Authorization", auth)
+      .expect(204);
+
+    expect(await User.findById(user.id)).toBeNull();
+    expect(await Post.countDocuments({ user: user.id })).toBe(0);
+  });
+
+  test("refuses to delete someone else's account", async () => {
+    const { auth } = await createUser();
+    const { user: other } = await createUser();
+    await api
+      .delete(`/api/user/${other.id}`)
+      .set("Authorization", auth)
+      .expect(403);
+    expect(await User.findById(other.id)).not.toBeNull();
+  });
+
+  test("needs a token", async () => {
+    const { user } = await createUser();
+    await api.delete(`/api/user/${user.id}`).expect(401);
+  });
+});
