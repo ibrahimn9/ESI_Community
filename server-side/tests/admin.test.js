@@ -78,3 +78,31 @@ describe("POST /api/admin/deletePost", () => {
     expect((await User.findById(user.id)).posts).toEqual([]);
   });
 });
+
+describe("POST /api/admin/deleteAccount", () => {
+  test("removes the account and its posts and blacklists its address", async () => {
+    const Admin = require("../models/admin");
+    const { auth } = await createAdmin();
+    const { user } = await createUser();
+    await Post.create({ title: "TD", user: user.id });
+
+    await api
+      .post("/api/admin/deleteAccount")
+      .set("Authorization", auth)
+      .send({ id: user.id, email: "someone.else@esi-sba.dz" })
+      .expect(200);
+
+    expect(await User.findById(user.id)).toBeNull();
+    expect(await Post.countDocuments({ user: user.id })).toBe(0);
+    expect((await Admin.findOne({})).blackList).toEqual([user.email]);
+  });
+
+  test("answers 404 for an unknown account", async () => {
+    const { auth } = await createAdmin();
+    await api
+      .post("/api/admin/deleteAccount")
+      .set("Authorization", auth)
+      .send({ id: "64a1f0c2e4b0a1b2c3d4e5f6" })
+      .expect(404);
+  });
+});

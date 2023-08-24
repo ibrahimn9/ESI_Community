@@ -58,20 +58,21 @@ adminRouter.post("/deletePost", requireAdmin, async (req, res) => {
   return res.json({ message: "post deleted succeffuly" });
 });
 
+// Deletes an account and its posts and keeps its address from signing up again.
 adminRouter.post("/deleteAccount", requireAdmin, async (req, res) => {
-  const { id, email } = req.body;
-  const admin = await Admin.findOne({});
-
-  const user = await User.findById(id);
+  const user = await User.findById(req.body.id);
   if (!user) {
-    return res.json({ message: "there is no user" });
+    return res.status(404).json({ error: "user not found" });
   }
-  const posts = user.posts;
-  posts.map(async (postId) => await Post.findByIdAndDelete(postId));
-  admin.blackList = admin.blackList.concat(email);
-  admin.postsForCheck = admin.postsForCheck.filter((p) => p.user !== user.id);
-  await User.findByIdAndRemove(id);
-  await admin.save();
+  await Post.deleteMany({ user: user.id });
+  await Admin.updateOne(
+    {},
+    {
+      $addToSet: { blackList: user.email },
+      $pull: { postsForCheck: { user: user.id } },
+    }
+  );
+  await User.findByIdAndRemove(user.id);
   return res.json({ message: "account deleted" });
 });
 
