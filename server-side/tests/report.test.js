@@ -58,3 +58,12 @@ describe("POST /api/post/:id/report", () => {
       .expect(400);
   });
 });
+
+test("the old route that stored any client object is gone", async () => {
+  const { auth } = await createUser();
+  await api
+    .post("/api/admin/addToPostsForCheck")
+    .set("Authorization", auth)
+    .send({ post: { id: "x", title: "anything" } })
+    .expect(404);
+});

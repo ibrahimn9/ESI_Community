@@ -13,14 +13,6 @@ const getAdmin = async () => {
   return data;
 };
 
-const sendReported = async (post, token) => {
-  return axios.post(`${baseUrl}/addToPostsForCheck`, post, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-};
-
 const deletePost = async (postId) => {
   return axios.post(`${baseUrl}/deletePost`, postId, authHeader());
 };
@@ -47,7 +39,6 @@ const login = async (admin) => {
 
 export default {
   getAdmin,
-  sendReported,
   deletePost,
   deleteUser,
   sendNotification,

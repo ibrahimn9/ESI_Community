@@ -43,7 +43,16 @@ const addDown = async (postId, token) => {
   });
 };
 
+const report = async (postId, token, reason = "") => {
+  return axios.post(
+    `${baseUrl}/${postId}/report`,
+    { reason },
+    { headers: { Authorization: `Bearer ${token}` } }
+  );
+};
+
 export default {
+  report,
   getAll,
   getOne,
   createPost,

@@ -152,10 +152,7 @@ const PostDetail = () => {
   };
 
   const handleReport = async () => {
-    const { data } = await adminServices.sendReported(
-      { post },
-      loggedUser.token
-    );
+    await postService.report(post.id, loggedUser.token);
   };
 
   return (
