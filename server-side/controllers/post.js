@@ -11,6 +11,7 @@ const { applyVote } = require("../utils/votes");
 const reputation = require("../utils/reputation");
 const documentDatabase = require("../utils/documentDatabase");
 const User = require("../models/user");
+const Admin = require("../models/admin");
 
 postRouter.get("/", async (req, res) => {
   const posts = await Post.find({});
@@ -122,6 +123,42 @@ postRouter.delete("/:id", requireAuth, async (req, res) => {
   await Post.findByIdAndDelete(post.id);
   await User.updateOne({ _id: req.auth.id }, { $pull: { posts: post.id } });
   return res.status(204).end();
+});
+
+const REASON_MAX_LENGTH = 500;
+
+// Puts the post in the moderators' review list, once.
+postRouter.post("/:id/report", requireAuth, async (req, res) => {
+  const reason = String(req.body.reason || "").trim();
+  if (reason.length > REASON_MAX_LENGTH) {
+    return res
+      .status(400)
+      .json({ error: `a reason has at most ${REASON_MAX_LENGTH} characters` });
+  }
+  const post = await Post.findById(req.params.id);
+  if (!post) {
+    return res.status(404).json({ error: "post not found" });
+  }
+  const admin = await Admin.findOne({});
+  if (!admin) {
+    return res.status(503).json({ error: "moderation is not set up" });
+  }
+
+  if (!admin.postsForCheck.some((p) => p.id === post.id)) {
+    const { id, title, user, tags, createdAt } = post.toJSON();
+    admin.postsForCheck = admin.postsForCheck.concat({
+      id,
+      title,
+      user,
+      tags,
+      createdAt,
+      reason,
+      reportedBy: req.auth.id,
+      reportedAt: new Date(),
+    });
+    await admin.save();
+  }
+  return res.json({ message: "post reported" });
 });
 
 const vote = (direction) => async (req, res) => {
