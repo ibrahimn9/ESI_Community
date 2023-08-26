@@ -13,8 +13,23 @@ const documentDatabase = require("../utils/documentDatabase");
 const User = require("../models/user");
 const Admin = require("../models/admin");
 
+// Filters on the document path and the author, from the query string.
+const PATH_FILTERS = ["year", "speciality", "semester", "module", "folder"];
+const filtersFrom = (query) => {
+  const filter = {};
+  PATH_FILTERS.forEach((key) => {
+    if (typeof query[key] === "string" && query[key]) {
+      filter[`path.${key}`] = query[key];
+    }
+  });
+  if (typeof query.user === "string" && query.user) {
+    filter.user = query.user;
+  }
+  return filter;
+};
+
 postRouter.get("/", async (req, res) => {
-  const posts = await Post.find({});
+  const posts = await Post.find(filtersFrom(req.query)).sort({ createdAt: -1 });
   return res.json(posts.map((post) => post.toJSON()));
 });
 

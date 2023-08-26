@@ -338,3 +338,35 @@ test("there is no open route to copy files into the database", async () => {
     .send({ fileUrl: "https://drive.google.com/file/d/x/view" })
     .expect(404);
 });
+
+describe("GET /api/post", () => {
+  test("lists the newest posts first", async () => {
+    await createPost({ title: "older", createdAt: new Date("2023-01-01") });
+    await createPost({ title: "newer", createdAt: new Date("2023-05-01") });
+    const res = await api.get("/api/post").expect(200);
+    expect(res.body.map((p) => p.title)).toEqual(["newer", "older"]);
+  });
+
+  test("filters on the document path and the author", async () => {
+    const { user } = await createUser();
+    await createPost({ title: "match", user: user.id });
+    await createPost({
+      title: "other year",
+      user: user.id,
+      path: { year: "2CPI", semester: "S1", module: "Analyse", folder: "TD" },
+    });
+    await createPost({ title: "other author" });
+
+    const res = await api
+      .get("/api/post")
+      .query({ year: "1CPI", folder: "TD", user: user.id })
+      .expect(200);
+    expect(res.body.map((p) => p.title)).toEqual(["match"]);
+  });
+
+  test("ignores filters that are not plain text", async () => {
+    await createPost();
+    const res = await api.get("/api/post?year[$ne]=x").expect(200);
+    expect(res.body).toHaveLength(1);
+  });
+});
