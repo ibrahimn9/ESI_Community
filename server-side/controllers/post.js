@@ -33,6 +33,39 @@ postRouter.get("/", async (req, res) => {
   return res.json(posts.map((post) => post.toJSON()));
 });
 
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Searches titles, descriptions and tags, a page at a time.
+postRouter.get("/search", async (req, res) => {
+  const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+  const limit = Math.min(Math.max(Number(req.query.limit) || 10, 1), 50);
+  const page = Math.max(Number(req.query.page) || 1, 1);
+
+  const filter = filtersFrom(req.query);
+  if (q) {
+    const pattern = new RegExp(escapeRegExp(q), "i");
+    filter.$or = [
+      { title: pattern },
+      { description: pattern },
+      { tags: pattern },
+    ];
+  }
+
+  const [items, total] = await Promise.all([
+    Post.find(filter)
+      .sort({ likes: -1, createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    Post.countDocuments(filter),
+  ]);
+  return res.json({
+    items,
+    total,
+    page,
+    pages: Math.ceil(total / limit),
+  });
+});
+
 postRouter.get("/:id", (req, res, next) => {
   Post.findById(req.params.id)
     .then((returnedPost) => {
