@@ -43,6 +43,14 @@ const addDown = async (postId, token) => {
   });
 };
 
+// one page of posts matching the text, best rated first
+const search = async (q, page = 1, limit = 20) => {
+  const { data } = await axios.get(`${baseUrl}/search`, {
+    params: { q, page, limit },
+  });
+  return data;
+};
+
 const report = async (postId, token, reason = "") => {
   return axios.post(
     `${baseUrl}/${postId}/report`,
@@ -52,6 +60,7 @@ const report = async (postId, token, reason = "") => {
 };
 
 export default {
+  search,
   report,
   getAll,
   getOne,
