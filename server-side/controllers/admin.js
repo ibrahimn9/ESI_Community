@@ -34,7 +34,9 @@ adminRouter.post("/loginAdmin", authLimiter, async (req, res) => {
   const token = jwt.sign(userForToken, config.SECRET, {
     expiresIn: config.TOKEN_TTL,
   });
-  res.status(200).json({ token, email: admin.email, id: admin._id });
+  res
+    .status(200)
+    .json({ token, email: admin.email, id: admin._id, role: "admin" });
 });
 
 adminRouter.post("/deletePost", requireAdmin, async (req, res) => {

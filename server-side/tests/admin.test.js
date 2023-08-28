@@ -106,3 +106,19 @@ describe("POST /api/admin/deleteAccount", () => {
       .expect(404);
   });
 });
+
+describe("POST /api/admin/loginAdmin", () => {
+  test("returns a token and the admin role", async () => {
+    const bcrypt = require("bcrypt");
+    const passwordHash = await bcrypt.hash("moderator2023", 4);
+    await createAdmin({ passwordHash });
+
+    const res = await api
+      .post("/api/admin/loginAdmin")
+      .send({ email: "admin@esi-sba.dz", password: "moderator2023" })
+      .expect(200);
+
+    expect(res.body.role).toBe("admin");
+    expect(res.body.token).toBeDefined();
+  });
+});
