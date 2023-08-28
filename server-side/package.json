@@ -6,7 +6,8 @@
   "scripts": {
     "test": "jest --runInBand",
     "dev": "nodemon index.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "create-admin": "node scripts/createAdmin.js"
   },
   "keywords": [],
   "author": "",
