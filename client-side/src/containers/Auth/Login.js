@@ -15,30 +15,23 @@ const Login = () => {
     e.preventDefault();
   };
 
+  // students sign in first; a moderator account is tried when that fails
   const handleLogin = async () => {
-    if (email === "esicommunity23@gmail.com") {
-      const { data } = await adminServices.login({ email, password });
-      if (data.token) {
-        window.localStorage.setItem("loggedUser", JSON.stringify(data));
-        setMsg("");
-        const id = data.id;
-        navigate(`/admin/${id}`);
-      }
-      if (data.error) {
-        setMsg(data.error);
-      }
-    } else {
-      const { data } = await user.login({ email, password });
-      if (data.token) {
-        window.localStorage.setItem("loggedUser", JSON.stringify(data));
-        setMsg("");
-        const id = data.id;
-        navigate(`/user_home/${id}`);
-      }
-      if (data.error) {
-        setMsg(data.error);
-      }
+    const { data } = await user.login({ email, password });
+    if (data.token) {
+      window.localStorage.setItem("loggedUser", JSON.stringify(data));
+      setMsg("");
+      navigate(`/user_home/${data.id}`);
+      return;
     }
+    const { data: admin } = await adminServices.login({ email, password });
+    if (admin.token) {
+      window.localStorage.setItem("loggedUser", JSON.stringify(admin));
+      setMsg("");
+      navigate(`/admin/${admin.id}`);
+      return;
+    }
+    setMsg(data.error);
   };
 
   const handleEmailChange = (e) => {

@@ -10,7 +10,7 @@ const Home = () => {
 
   const verifyToken = async () => {
     const loggedUser = JSON.parse(window.localStorage.getItem("loggedUser"));
-    if (loggedUser.email === "esicommunity23@gmail.com") {
+    if (loggedUser.role === "admin") {
       navigate(`/admin/${loggedUser.id}`);
     } else {
       const { data } = await user.sendToken(loggedUser.token);
