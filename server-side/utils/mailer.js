@@ -35,6 +35,7 @@ const sendMail = async ({ to, subject, html }) => {
       if (process.env.NODE_ENV !== "production") {
         logger.info(
           html
+            .replace(/<a [^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/g, "$2 ($1)")
             .replace(/<[^>]*>/g, " ")
             .replace(/\s+/g, " ")
             .trim()
