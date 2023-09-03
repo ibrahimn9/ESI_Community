@@ -31,6 +31,15 @@ const sendMail = async ({ to, subject, html }) => {
     });
     if (!config.SMTP_HOST) {
       logger.info("mail not sent (no SMTP_HOST):", subject, "->", to);
+      // in development the text is printed, so codes and links can be used
+      if (process.env.NODE_ENV !== "production") {
+        logger.info(
+          html
+            .replace(/<[^>]*>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+        );
+      }
     }
     return info;
   } catch (error) {
