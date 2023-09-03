@@ -11,7 +11,7 @@ import { BiLoaderAlt } from "react-icons/bi";
 
 const SubmitUser = () => {
   const [classOption, setClassOption] = useState({});
-  const [file, setFile] = useState();
+  const [picture, setPicture] = useState();
   const [msg, setMsg] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -25,6 +25,9 @@ const SubmitUser = () => {
   const handleLogin = async (e) => {
     setIsLoading(true);
     const { name, password, email } = newUser;
+    // the picture is optional: accounts without one show the default image
+    const file = new FormData();
+    if (picture) file.append("file", picture);
     file.append("class", JSON.stringify(classOption));
     file.append("name", name);
     file.append("password", password);
@@ -39,10 +42,7 @@ const SubmitUser = () => {
   };
 
   const handleProfilePictureChange = (event) => {
-    const file = event.target.files[0];
-    const formData = new FormData();
-    formData.append("file", file);
-    setFile(formData);
+    setPicture(event.target.files[0]);
   };
 
   return (
@@ -154,7 +154,7 @@ const SubmitUser = () => {
           <button
             onClick={handleLogin}
             className="login-btn btn"
-            disabled={!file || !classOption}
+            disabled={!classOption.class}
             style={{
               display: "flex",
               alignItems: "center",
