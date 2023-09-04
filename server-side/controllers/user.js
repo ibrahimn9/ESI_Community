@@ -124,34 +124,32 @@ userRouter.post(
 );
 
 userRouter.post("/update_password", requireAuth, async (req, res) => {
-  const body = req.body;
-
-  const decodedToken = req.auth;
-  const user = await User.findById(decodedToken.id);
-
-  const passwordCorrect = await bcrypt.compare(
-    body.currPassword,
-    user.passwordHash
-  );
-
-  if (!passwordCorrect) {
-    return res.json({
-      error: "invalid password",
-    });
+  const { currPassword, password } = req.body;
+  const user = await User.findById(req.auth.id);
+  if (!user) {
+    return res.status(404).json({ error: "user not found" });
   }
 
-  const saltRounds = 10;
-  const passwordHash = await bcrypt.hash(body.password, saltRounds);
+  const passwordCorrect = await bcrypt.compare(
+    String(currPassword || ""),
+    user.passwordHash
+  );
+  if (!passwordCorrect) {
+    return res.json({ error: "invalid password" });
+  }
+  if (validator.verifyPassword(String(password || "")).length > 0) {
+    return res.status(400).json({ error: "password too weak" });
+  }
 
-  user.passwordHash = passwordHash;
-
+  user.passwordHash = await bcrypt.hash(password, 10);
   const savedUser = await user.save();
-  res.json(savedUser);
+  return res.json(savedUser);
 });
 
 userRouter.post("/verify-email", async (req, res) => {
-  const { email } = req.query;
-  const { valid, exist } = await validator.verifyEmail(email);
+  const { valid, exist } = await validator.verifyEmail(
+    String(req.query.email || "")
+  );
   return res.json({
     valid,
     exist,
