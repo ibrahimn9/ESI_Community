@@ -8,3 +8,4 @@ googlek*.json
 
 # files kept by the local storage driver
 /uploads/
+coverage/
