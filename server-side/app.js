@@ -9,6 +9,7 @@ const helmet = require("helmet");
 const logger = require("./utils/logger");
 const middleware = require("./utils/middleware");
 const mongoose = require("mongoose");
+const db = require("./utils/database");
 const morgan = require("morgan");
 
 // request bodies are never logged: they carry passwords and tokens
@@ -44,6 +45,12 @@ app.use(express.static("build"));
 // files kept by the local storage driver
 app.use("/uploads", express.static(config.UPLOAD_DIR));
 app.use(express.json());
+
+// for load balancers and container health checks
+app.get("/api/health", (req, res) => {
+  const database = db.isConnected() ? "up" : "down";
+  res.status(database === "up" ? 200 : 503).json({ status: "ok", database });
+});
 
 app.use("/api/user", userRouter);
 app.use("/api/post", postRouter);
