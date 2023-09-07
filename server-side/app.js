@@ -8,7 +8,6 @@ const helmet = require("helmet");
 
 const logger = require("./utils/logger");
 const middleware = require("./utils/middleware");
-const mongoose = require("mongoose");
 const db = require("./utils/database");
 const morgan = require("morgan");
 
@@ -24,12 +23,7 @@ const contactRouter = require("./controllers/contact");
 
 // the connection string is not logged: it can hold a password
 logger.info("connecting to the database");
-mongoose.set("strictQuery", false);
-mongoose
-  .connect(config.MONGODB_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
+db.connect()
   .then(() => {
     logger.info("connected to the database");
   })

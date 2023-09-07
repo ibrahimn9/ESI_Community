@@ -5,7 +5,7 @@ const os = require("os");
 const path = require("path");
 const bcrypt = require("bcrypt");
 const mongoose = require("mongoose");
-const config = require("../utils/config");
+const db = require("../utils/database");
 const storage = require("../utils/storage");
 const Admin = require("../models/admin");
 const Post = require("../models/post");
@@ -207,8 +207,7 @@ const seed = async () => {
 };
 
 if (require.main === module) {
-  mongoose
-    .connect(config.MONGODB_URI)
+  db.connect()
     .then(seed)
     .then((count) =>
       console.log(

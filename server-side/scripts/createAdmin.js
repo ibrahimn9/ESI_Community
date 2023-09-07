@@ -2,7 +2,7 @@
 // Usage: npm run create-admin -- <email> <password>
 const bcrypt = require("bcrypt");
 const mongoose = require("mongoose");
-const config = require("../utils/config");
+const db = require("../utils/database");
 const { verifyPassword } = require("../utils/validator");
 const Admin = require("../models/admin");
 
@@ -27,8 +27,7 @@ const createAdmin = async (email, password) => {
 
 if (require.main === module) {
   const [email, password] = process.argv.slice(2);
-  mongoose
-    .connect(config.MONGODB_URI)
+  db.connect()
     .then(() => createAdmin(email, password))
     .then((admin) => console.log(`admin ready: ${admin.email}`))
     .catch((error) => {
