@@ -2,6 +2,7 @@ const userRouter = require("express").Router();
 const bcrypt = require("bcrypt");
 const crypto = require("crypto");
 const validator = require("../utils/validator");
+const emails = require("../utils/emails");
 const jwt = require("jsonwebtoken");
 const config = require("../utils/config");
 const { requireAuth } = require("../utils/middleware");
@@ -182,7 +183,7 @@ userRouter.post("/confirm_email", authLimiter, async (req, res) => {
   if (!valid || exist) {
     return res.status(400).json({ error: "this address cannot sign up" });
   }
-  await validator.confirmCode(email);
+  await emails.sendConfirmationCode(email);
   return res.status(200).json({ message: "code sent" });
 });
 
@@ -330,7 +331,7 @@ userRouter.post("/forgetedpassword", authLimiter, async (req, res) => {
     user.resetTokenHash = hashToken(token);
     user.resetTokenExpires = new Date(Date.now() + RESET_TTL_MS);
     await user.save();
-    await validator.forgetPassword(user.email, token);
+    await emails.sendPasswordReset(user.email, token);
   }
   return res.json({
     message: "if the address has an account, a link was sent",

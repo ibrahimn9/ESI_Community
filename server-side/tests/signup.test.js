@@ -1,7 +1,7 @@
 const supertest = require("supertest");
 const app = require("../app");
 const mailer = require("../utils/mailer");
-const validator = require("../utils/validator");
+const emails = require("../utils/emails");
 const EmailCode = require("../models/emailCode");
 const { useTestDatabase } = require("./db");
 const { createUser, createAdmin } = require("./helpers");
@@ -32,7 +32,7 @@ describe("POST /api/user/confirm_email", () => {
 
   test("escapes the name taken from the address", async () => {
     const send = jest.spyOn(mailer, "sendMail").mockResolvedValue(null);
-    await validator.confirmCode("a.<b>x</b>@esi-sba.dz");
+    await emails.sendConfirmationCode("a.<b>x</b>@esi-sba.dz");
     const html = send.mock.calls[0][0].html;
     send.mockRestore();
     expect(html).toContain("&lt;B&gt;X&lt;/B&gt;");
