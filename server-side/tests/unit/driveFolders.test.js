@@ -13,7 +13,7 @@ jest.mock("googleapis", () => ({
 jest.mock("axios", () => jest.fn(async () => ({ data: "stream" })));
 
 const axios = require("axios");
-const drive = require("../../utils/upload_file_to_folder");
+const drive = require("../../utils/driveDatabase");
 
 const found = (id) => ({ data: { files: [{ id }] } });
 const none = { data: { files: [] } };

@@ -1,10 +1,10 @@
-jest.mock("../utils/upload_file_to_folder", () => ({
+jest.mock("../utils/driveDatabase", () => ({
   authenticateGoogle: jest.fn(() => "auth"),
   find_folder_by_name: jest.fn(async () => "folder-id"),
   uploadFileToDrive: jest.fn(async () => undefined),
 }));
 
-const drive = require("../utils/upload_file_to_folder");
+const drive = require("../utils/driveDatabase");
 const Post = require("../models/post");
 const { insertIfPopular } = require("../utils/documentDatabase");
 const { useTestDatabase } = require("./db");

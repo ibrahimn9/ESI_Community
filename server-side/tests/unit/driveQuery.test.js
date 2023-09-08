@@ -1,4 +1,4 @@
-const { driveQueryValue } = require("../../utils/upload_file_to_folder");
+const { driveQueryValue } = require("../../utils/driveDatabase");
 
 test("escapes quotes, as in module names like Système d'exploitation", () => {
   expect(driveQueryValue("Système d'exploitation")).toBe(
