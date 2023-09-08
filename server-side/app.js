@@ -9,17 +9,13 @@ const helmet = require("helmet");
 const logger = require("./utils/logger");
 const middleware = require("./utils/middleware");
 const db = require("./utils/database");
+const apiRouter = require("./routes");
 const morgan = require("morgan");
 
 // request bodies are never logged: they carry passwords and tokens
 if (process.env.NODE_ENV !== "test") {
   app.use(morgan("dev"));
 }
-
-const userRouter = require("./controllers/user");
-const postRouter = require("./controllers/post");
-const adminRouter = require("./controllers/admin");
-const contactRouter = require("./controllers/contact");
 
 // the connection string is not logged: it can hold a password
 logger.info("connecting to the database");
@@ -40,16 +36,8 @@ app.use(express.static("build"));
 app.use("/uploads", express.static(config.UPLOAD_DIR));
 app.use(express.json());
 
-// for load balancers and container health checks
-app.get("/api/health", (req, res) => {
-  const database = db.isConnected() ? "up" : "down";
-  res.status(database === "up" ? 200 : 503).json({ status: "ok", database });
-});
-
-app.use("/api/user", userRouter);
-app.use("/api/post", postRouter);
-app.use("/api/admin", adminRouter);
-app.use("/api/contact", contactRouter);
+// for load balancers and container health checks: GET /api/health
+app.use("/api", apiRouter);
 
 app.use(middleware.unknownEndpoint);
 app.use(middleware.errorHandler);
