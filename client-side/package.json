@@ -24,7 +24,7 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "test": "react-scripts test --watchAll=false",
+    "test": "vitest run",
     "preview": "vite preview"
   },
   "eslintConfig": {
@@ -48,7 +48,9 @@
   "devDependencies": {
     "@vitejs/plugin-react": "4.0.4",
     "customize-cra": "^1.0.0",
+    "jsdom": "22.1.0",
     "react-app-rewired": "^2.2.1",
-    "vite": "4.4.9"
+    "vite": "4.4.9",
+    "vitest": "0.34.4"
   }
 }
