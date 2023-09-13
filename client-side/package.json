@@ -25,13 +25,8 @@
     "start": "vite",
     "build": "vite build",
     "test": "vitest run",
-    "preview": "vite preview"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+    "preview": "vite preview",
+    "lint": "eslint src vite.config.js"
   },
   "browserslist": {
     "production": [
@@ -48,6 +43,9 @@
   "devDependencies": {
     "@vitejs/plugin-react": "4.0.4",
     "customize-cra": "^1.0.0",
+    "eslint": "8.49.0",
+    "eslint-plugin-react": "7.33.2",
+    "eslint-plugin-react-hooks": "4.6.0",
     "jsdom": "22.1.0",
     "react-app-rewired": "^2.2.1",
     "vite": "4.4.9",
