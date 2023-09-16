@@ -57,8 +57,6 @@ jobs:
           cache: npm
           cache-dependency-path: client-side/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npm test
-      # the build still has lint warnings; CI=true would turn them into errors
       - run: npm run build
-        env:
-          CI: false
