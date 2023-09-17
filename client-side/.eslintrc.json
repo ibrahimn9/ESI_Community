@@ -42,7 +42,9 @@
         "test": "readonly",
         "it": "readonly",
         "expect": "readonly",
-        "vi": "readonly"
+        "vi": "readonly",
+        "beforeEach": "readonly",
+        "afterEach": "readonly"
       }
     }
   ],
