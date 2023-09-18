@@ -1,9 +1,7 @@
-import axios from "axios";
-
-const baseUrl = "http://localhost:3001/api/contact";
+import api from "./api";
 
 const send = async ({ email, message }) => {
-  const { data } = await axios.post(baseUrl, { email, message });
+  const { data } = await api.post("/contact", { email, message });
   return data;
 };
 
